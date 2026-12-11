@@ -60,6 +60,10 @@
     .activity-nav-heading { display: flex; justify-content: space-between; align-items: center; margin: 24px 10px 8px; color: #777; font-size: 13px; }
     .activity-nav-heading .link { font-size: 13px; }
     .activity-editor-main { min-width: 0; overflow-y: auto; padding: 26px 30px 36px; }
+    .activity-editor-main .activity-section { margin: 0 0 32px; padding: 0; border: 0; }
+    .activity-editor-main .activity-section:last-child { margin-bottom: 0; }
+    .activity-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .activity-section-heading h3 { margin: 0; }
     @media(max-width: 650px) { .activity-editor-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(0,1fr); } .activity-editor-nav { display: flex; align-items: center; gap: 5px; overflow-x: auto; padding: 8px; border-right: 0; border-bottom: 1px solid #eee; } .activity-nav-item { flex: none; width: auto; white-space: nowrap; } .activity-nav-heading { flex: none; margin: 0 8px; gap: 6px; } .activity-editor-main { padding: 20px 16px 28px; } }
     .scheme-filters { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0; }
     .scheme-filters label { display: flex; align-items: center; gap: 8px; color: #555; font-size: 14px; }
@@ -266,7 +270,7 @@
   <div class="combo-modal" id="group-modal" hidden>
     <div class="combo-modal-backdrop" id="group-modal-backdrop"></div>
     <section class="combo-dialog activity-editor" role="dialog" aria-modal="true" aria-labelledby="group-modal-title">
-      <div class="combo-dialog-head"><div><span class="eyebrow">优惠活动</span><h2 id="group-modal-title">活动信息</h2></div><button class="drawer-close" id="group-modal-close" aria-label="关闭活动弹窗">×</button></div>
+      <div class="combo-dialog-head"><h2 id="group-modal-title">活动信息</h2><button class="drawer-close" id="group-modal-close" aria-label="关闭活动弹窗">×</button></div>
       <div class="combo-dialog-body" id="group-modal-body"></div>
       <div class="combo-dialog-foot"><button class="secondary" id="group-modal-cancel">取消</button><button class="primary" id="group-modal-save">保存活动</button></div>
     </section>
@@ -617,19 +621,18 @@
       const valueControl=options?select(base+'.value',options,node.value):input(base+'.value',node.value,numeric?'number':'text',numeric?'min="0" placeholder="填写天数"':'placeholder="多个值用顿号分隔"');
       return `<div class="condition-tree-row"><div class="condition-tree-fields">${select(base+'.field',conditionFields,node.field)}${select(base+'.op',operators,node.op)}</div><div class="condition-tree-value">${valueControl}${node.op==='between'?`<span>至</span>${input(base+'.valueTo',node.valueTo||'','number','min="0" placeholder="上限"')}`:''}</div><button class="condition-icon" title="删除条件" aria-label="删除条件" data-action="condition-remove" data-child="${index}" data-path="${esc(path)}">×</button></div>`;
     }
-    return `<div class="condition-tree-group ${depth?'nested':''}"><div class="condition-tree-head"><strong>${depth?'条件组':'活动投放条件'}</strong>${depth?`<button class="condition-icon" title="删除条件组" aria-label="删除条件组" data-action="condition-remove" data-child="${index}" data-path="${esc(path)}">×</button>`:''}</div><div class="condition-tree-children">${node.children.map((child,i)=>`${i?`<div class="condition-tree-join"><button type="button" title="点击切换本组的且／或关系" data-action="condition-toggle" data-child="${index}" data-path="${esc(path)}">${node.op==='or'?'或':'且'}</button></div>`:''}${conditionEditor(child,index,path?path+'.'+i:String(i),depth+1)}`).join('')||'<p class="helper">尚未添加条件，默认不限制。</p>'}</div><div class="condition-tree-actions"><button class="link" data-action="condition-add" data-child="${index}" data-path="${esc(path)}">＋ 条件</button>${depth===0?`<button class="link" data-action="condition-add-group" data-child="${index}" data-path="${esc(path)}">＋ 条件组</button>`:''}</div></div>`;
+    return `<div class="condition-tree-group ${depth?'nested':''}">${depth?`<div class="condition-tree-head"><strong>条件组</strong><button class="condition-icon" title="删除条件组" aria-label="删除条件组" data-action="condition-remove" data-child="${index}" data-path="${esc(path)}">×</button></div>`:''}<div class="condition-tree-children">${node.children.map((child,i)=>`${i?`<div class="condition-tree-join"><button type="button" title="点击切换本组的且／或关系" data-action="condition-toggle" data-child="${index}" data-path="${esc(path)}">${node.op==='or'?'或':'且'}</button></div>`:''}${conditionEditor(child,index,path?path+'.'+i:String(i),depth+1)}`).join('')||'<p class="helper">尚未添加条件，默认不限制。</p>'}</div><div class="condition-tree-actions"><button class="link" data-action="condition-add" data-child="${index}" data-path="${esc(path)}">＋ 条件</button>${depth===0?`<button class="link" data-action="condition-add-group" data-child="${index}" data-path="${esc(path)}">＋ 条件组</button>`:''}</div></div>`;
   }
   function childEditor(r,index,type){
     const path='group.children.'+index;
-    return `<div class="page-heading with-action"><div><span class="eyebrow">子活动 ${index+1}</span><h3>${esc(r.name||'未命名子活动')}</h3></div><button class="link danger" data-action="delete-child-draft" data-index="${index}">删除子活动</button></div>
-      <section class="modal-section"><h3>子活动基础信息</h3><div class="fields">${field('子活动名称 *',input(path+'.name',r.name))}${field('子活动 ID',input('',r.id,'text','disabled'))}</div></section>
-      <section class="modal-section">${conditionEditor(r.conditionTree,index)}</section>
-      <section class="modal-section"><h3>${esc(activityTypeLabel(type))}</h3><div class="fields">${type==='quota'?field('选择加赠额度包 *',select(path+'.rewardPackageId',packageChoices(null,'bonus',false),r.rewardPackageId)):field('关联奖励配置 ID *',input(path+'.rewardRef',r.rewardRef||'','text','placeholder="填写赠品、折扣或优惠券配置 ID"'))}</div></section>`;
+    return `<section class="activity-section"><div class="activity-section-heading"><h3>基础信息</h3><button class="link danger" data-action="delete-child-draft" data-index="${index}">删除子活动</button></div><div class="fields">${field('子活动名称 *',input(path+'.name',r.name))}${field('子活动 ID',input('',r.id,'text','disabled'))}</div></section>
+      <section class="activity-section"><div class="activity-section-heading"><h3>投放条件</h3></div>${conditionEditor(r.conditionTree,index)}</section>
+      <section class="activity-section"><div class="activity-section-heading"><h3>活动奖励</h3></div><div class="fields">${type==='quota'?field('选择加赠额度包 *',select(path+'.rewardPackageId',packageChoices(null,'bonus',false),r.rewardPackageId)):field('关联奖励配置 ID *',input(path+'.rewardRef',r.rewardRef||'','text','placeholder="填写赠品、折扣或优惠券配置 ID"'))}</div></section>`;
   }
   function renderGroupModal(){
     if(!groupDraft)return;const g=groupDraft,body=$('#group-modal-body'),oldScroll=body.querySelector('.activity-editor-main')?.scrollTop||0,index=g.children.findIndex(c=>c.id===groupSection);if(groupSection!=='overview'&&index<0)groupSection='overview';
     $('#group-modal-title').textContent=groupEditId?'编辑 '+(g.name||'优惠活动'):'添加优惠活动';
-    const overview=`<div class="page-heading"><span class="eyebrow">优惠活动</span><h3>活动基础信息</h3></div><section class="modal-section"><div class="fields">${field('活动名称 *',input('group.name',g.name))}${field('活动 ID',input('',g.id,'text','disabled'))}${field('活动类型 *',select('group.rewardType',activityTypeChoices(g.rewardType),g.rewardType))}${field('生效日期',`<div class="date-range">${input('group.time.start',g.time.start,'date')}<span>至</span>${input('group.time.end',g.time.end,'date')}</div>`,true)}</div></section>`;
+    const overview=`<div class="fields">${field('活动名称 *',input('group.name',g.name))}${field('活动 ID',input('',g.id,'text','disabled'))}${field('活动类型 *',select('group.rewardType',activityTypeChoices(g.rewardType),g.rewardType))}${field('生效日期',`<div class="date-range">${input('group.time.start',g.time.start,'date')}<span>至</span>${input('group.time.end',g.time.end,'date')}</div>`,true)}</div>`;
     body.innerHTML=`<div class="activity-editor-layout"><nav class="activity-editor-nav" aria-label="活动配置导航"><button class="activity-nav-item ${groupSection==='overview'?'active':''}" data-action="activity-navigate" data-section="overview">活动基础信息</button><div class="activity-nav-heading"><span>子活动</span><button class="link" data-action="add-child-draft">＋ 添加</button></div>${g.children.map((r,i)=>`<button class="activity-nav-item ${groupSection===r.id?'active':''}" data-action="activity-navigate" data-section="${esc(r.id)}"><span>${esc(r.name||'未命名子活动')}</span><small>${i+1}</small></button>`).join('')}</nav><div class="activity-editor-main">${groupSection==='overview'?overview:childEditor(g.children[index],index,g.rewardType)}</div></div>`;
     body.querySelector('.activity-editor-main').scrollTop=oldScroll;
   }
