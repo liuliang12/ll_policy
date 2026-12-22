@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解约挽留方案 Demo</title>
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#242238;background:#f5f5f9;font-size:14px}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}.app{min-height:100vh;display:grid;grid-template-columns:220px minmax(0,1fr)}aside{background:#1d1930;color:#fff;padding:26px 14px;position:sticky;top:0;height:100vh}.brand{font-size:18px;font-weight:750;padding:0 12px 24px}.brand small{display:block;font-size:11px;color:#aaa2c8;font-weight:400;margin-top:5px}.nav{width:100%;border:0;background:transparent;color:#bbb5d0;padding:12px 14px;text-align:left;border-radius:8px;margin:3px 0}.nav.active,.nav:hover{background:#413274;color:#fff}.side-note{position:absolute;bottom:22px;left:27px;right:20px;color:#aba4c2;font-size:12px;line-height:1.6}.main{min-width:0;padding:28px 36px 60px}.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.eyebrow{color:#7655e9;font-size:12px;font-weight:700;letter-spacing:.08em}.title{font-size:27px;line-height:1.3;margin:6px 0 8px}.sub{color:#767484;line-height:1.65;margin:0 0 24px}.topbadge{background:#eee9ff;color:#6542d7;padding:7px 10px;border-radius:6px;white-space:nowrap;font-size:12px}.tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid #e6e4ec}.tab{border:0;background:none;padding:12px 17px;color:#777487;border-bottom:3px solid transparent}.tab.active{color:#6848dd;border-bottom-color:#7955f5;font-weight:700}.card{background:#fff;border:1px solid #eae8ef;border-radius:10px;box-shadow:0 2px 8px #19112608;margin-bottom:18px}.card-head{padding:19px 22px;border-bottom:1px solid #efedf3;display:flex;align-items:center;justify-content:space-between;gap:14px}.card-head h2{font-size:17px;margin:0}.card-body{padding:22px}.muted{color:#868392}.hint{font-size:12px;color:#8b8896;line-height:1.6;margin:6px 0 0}.alert{padding:12px 15px;border-radius:7px;background:#f0edff;color:#5940bb;line-height:1.6;margin:0 0 20px}.alert.warning{background:#fff7e8;color:#9b6700}.alert.success{background:#eef9f1;color:#258044}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:13px 0}.label{width:145px;flex:none;color:#555261;text-align:right}.req:before{content:'* ';color:#ed5757}.control{min-height:38px;border:1px solid #dcd9e3;border-radius:6px;background:#fff;padding:8px 10px;color:#302d38}.control:focus{outline:2px solid #d9ccff;border-color:#7754eb}input.control,select.control{min-width:240px}textarea.control{min-width:min(520px,100%);min-height:80px;resize:vertical}.radio{display:inline-flex;align-items:center;gap:7px;margin-right:14px;white-space:nowrap}.radio input,.check input{accent-color:#7754eb}.btn{border:1px solid #dcd8e7;background:#fff;color:#383342;border-radius:6px;min-height:36px;padding:7px 14px}.btn:hover{border-color:#7955f5;color:#6848da}.btn.primary{background:#7955f5;color:#fff;border-color:#7955f5}.btn.primary:hover{background:#6844e2}.btn.link{border:0;color:#7350e5;background:transparent;padding:4px 6px;min-height:0}.btn.danger{color:#d84c4c}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.table-wrap{overflow:auto;border:1px solid #e9e7ef;border-radius:7px}table{border-collapse:collapse;width:100%;min-width:660px}th{background:#faf9fc;color:#5a5663;font-weight:650}th,td{padding:13px 14px;border-bottom:1px solid #efedf3;text-align:left;vertical-align:middle}tr:last-child td{border-bottom:0}.tag{display:inline-flex;align-items:center;border-radius:4px;padding:3px 7px;background:#efebff;color:#6747d4;font-size:12px;white-space:nowrap}.tag.green{background:#eaf8ee;color:#26813f}.tag.orange{background:#fff4dc;color:#996400}.tag.gray{background:#f2f1f4;color:#777482}.tag.red{background:#fff0ef;color:#cb4a40}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.mini{padding:16px;border:1px solid #e9e7ef;border-radius:8px}.mini h3{margin:0 0 10px;font-size:15px}.mini p{margin:5px 0;color:#696675;line-height:1.6}.section-label{font-weight:700;font-size:15px;margin:22px 0 10px;border-left:3px solid #7955f5;padding-left:9px}.split{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}.preview{border:1px dashed #d5cfeb;background:#fbfaff;padding:18px;border-radius:8px;line-height:1.7}.preview strong{display:block;margin-bottom:6px}.steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 20px}.step{padding:7px 10px;border-radius:5px;background:#eee9ff;color:#6545cf}.arrow{color:#a5a0af}.divider{height:1px;background:#efedf3;margin:22px 0}.switch{position:relative;width:42px;height:24px;display:inline-block}.switch input{opacity:0;width:0;height:0}.switch span{position:absolute;inset:0;border-radius:20px;background:#c8c5d1;transition:.2s}.switch span:before{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.switch input:checked+span{background:#7955f5}.switch input:checked+span:before{transform:translateX(18px)}.trigger-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 14px;flex-wrap:wrap}.trigger-toolbar h3{margin:0;font-size:16px}.trigger-row.active{background:#faf8ff}.phone{width:170px;height:300px;border:9px solid #f1f0f3;border-radius:26px;box-shadow:0 3px 12px #0002;padding:28px 12px 14px;margin:0 0 12px 0;background:#fff;position:relative;text-align:center}.phone:before{content:'';position:absolute;top:6px;left:53px;width:46px;height:11px;background:#222;border-radius:10px}.phone h4{font-size:12px;margin:22px 0 8px}.phone p{font-size:9px;line-height:1.4;color:#777}.phone .offer-preview{margin-top:20px;padding:10px 5px;background:#f7f7fa;border-radius:7px;font-size:9px}.phone .phone-btn{margin-top:60px;border:1px solid #ddd;border-radius:10px;padding:4px;font-size:8px}.dialog-back{position:fixed;inset:0;background:#15102080;z-index:20;display:grid;place-items:center;padding:20px}.dialog{background:#fff;border-radius:10px;width:min(850px,100%);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px #0003}.dialog .card-head{flex:none}.dialog-body{padding:24px;overflow:auto}.dialog-foot{padding:16px 22px;border-top:1px solid #eee;display:flex;justify-content:flex-end;gap:10px}.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#2d2936;color:#fff;padding:10px 16px;border-radius:6px;z-index:40;box-shadow:0 5px 20px #0002}.empty{padding:24px;color:#8d8997;text-align:center}.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.kpi .mini strong{font-size:20px;display:block;margin-top:8px}.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#5940ba}.nowrap{white-space:nowrap}@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;padding:14px}.brand{padding:0 8px 8px}.side-note{display:none}.nav{width:auto}.main{padding:20px}.split,.grid{grid-template-columns:1fr}.label{width:100%;text-align:left}.row{align-items:flex-start}input.control,select.control{max-width:100%}}@media(max-width:600px){.main{padding:14px}.title{font-size:23px}.card-body{padding:16px}.kpi{grid-template-columns:1fr}}
+#catalog{
+    :root { font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif; color: #242424; background: #f2f3f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px 14px; }
+    button, select, input { font: inherit; }
+    button { cursor: pointer; }
+    .panel { min-height: calc(100vh - 36px); padding: 32px 48px 28px; border-radius: 10px; background: #fff; }
+    .toolbar { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
+    h1 { margin: 0; font-size: 26px; font-weight: 650; white-space: nowrap; }
+    select { height: 48px; padding: 0 38px 0 15px; border: 1px solid #d4d4d4; border-radius: 7px; background: #fff; color: #333; font-size: 17px; }
+    .tools { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+    .add { min-width: 142px; height: 52px; border: 0; border-radius: 9px; background: #7651f6; color: #fff; font-size: 19px; white-space: nowrap; }
+    .add:hover { background: #6842e8; }
+    .tool { display: inline-grid; place-items: center; width: 38px; height: 42px; padding: 0; border: 0; background: transparent; color: #292929; }
+    .tool:hover { color: #7651f6; }
+    .tool svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid #eaeaea; border-radius: 8px; }
+    table { width: 100%; min-width: 1450px; border-collapse: collapse; table-layout: fixed; }
+    th, td { border-right: 1px solid #eaeaea; border-bottom: 1px solid #eaeaea; text-align: left; vertical-align: middle; }
+    th:last-child, td:last-child { border-right: 0; }
+    tbody tr:last-child td { border-bottom: 0; }
+    th { height: 75px; padding: 12px 16px; background: #fafafa; font-size: 18px; font-weight: 600; }
+    td { height: 210px; padding: 22px 16px; font-size: 17px; }
+    tbody tr:hover { background: #fcfcff; }
+    .product p, .times p { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 13px; line-height: 1.45; }
+    .product p:last-child, .times p:last-child { margin-bottom: 0; }
+    .product-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; margin-bottom: 14px; border: 1.5px solid #7651f6; border-radius: 50%; color: #7651f6; font-size: 21px; line-height: 1; }
+    .copy { display: inline-grid; place-items: center; width: 21px; height: 24px; padding: 0; border: 0; background: transparent; color: #7651f6; }
+    .copy svg { width: 18px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+    .badge { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 8px; border: 1px solid; border-radius: 5px; font-size: 15px; line-height: 1.2; white-space: nowrap; }
+    .green { border-color: #a1e27e; background: #f1ffe9; color: #32a51a; }
+    .red { border-color: #ffaea7; background: #fff1f0; color: #ed4c47; }
+    .blue { border-color: #91caff; background: #eaf5ff; color: #1677d2; }
+    .orange { border-color: #ffd591; background: #fff7e6; color: #d48806; }
+    .status-line { display: flex; align-items: center; gap: 9px; min-height: 39px; white-space: nowrap; }
+    .status-line + .status-line { margin-top: 10px; }
+    .status-label { width: 80px; flex: none; color: #555; }
+    .snapshot-link { padding: 0; border: 0; background: transparent; color: #7651f6; font-size: inherit; text-align: left; }
+    .snapshot-link:hover { text-decoration: underline; }
+    .status-action, .row-action { padding: 2px 0; border: 0; background: transparent; color: #7651f6; white-space: nowrap; }
+    .status-action { font-size: 15px; }
+    .status-action:hover, .row-action:hover { color: #5733d0; text-decoration: underline; }
+    .info { position: relative; display: inline-grid; place-items: center; width: 21px; height: 21px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #7651f6; font-size: 19px; font-weight: 600; line-height: 1; }
+    .info:hover::after, .info:focus-visible::after { content: attr(data-tip); position: absolute; z-index: 5; top: -12px; left: 27px; width: max-content; max-width: 260px; padding: 9px 11px; border-radius: 5px; background: #303030; color: #fff; font-size: 13px; font-weight: 400; line-height: 1.5; white-space: normal; text-align: left; box-shadow: 0 4px 16px #0003; }
+    .times { white-space: normal; }
+    .user { display: inline-flex; align-items: center; min-height: 29px; padding: 2px 8px; border: 1px solid #8fc9ff; border-radius: 5px; background: #eaf6ff; color: #0766d7; font-size: 14px; }
+    .user.updated { border-color: #a6e67f; background: #f1ffe8; color: #35a316; }
+    .row-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .row-action { font-size: 17px; }
+    .more-wrap { position: relative; }
+    .more-menu { position: absolute; z-index: 4; top: 28px; right: 0; width: 110px; padding: 5px; border: 1px solid #e8e8e8; border-radius: 5px; background: #fff; box-shadow: 0 6px 20px #0002; }
+    .more-menu[hidden] { display: none; }
+    .more-menu button { width: 100%; padding: 8px; border: 0; background: #fff; color: #7651f6; text-align: left; font-size: 14px; }
+    .more-menu button:hover { background: #f5f1ff; }
+    .footer { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 20px 0 0; font-size: 15px; }
+    .page { min-width: 30px; height: 30px; padding: 0 5px; border: 1px solid transparent; border-radius: 5px; background: #fff; color: #333; }
+    .page.active { border-color: #7651f6; color: #7651f6; }
+    dialog { width: min(500px, calc(100vw - 32px)); padding: 25px; border: 0; border-radius: 8px; box-shadow: 0 15px 50px #0003; }
+    dialog::backdrop { background: #0006; }
+    dialog h2 { margin: 0 0 18px; font-size: 21px; }
+    dialog p { margin: 9px 0; line-height: 1.6; }
+    dialog label { display: block; margin: 12px 0 6px; }
+    dialog input { width: 100%; height: 42px; padding: 0 11px; border: 1px solid #d5d5d5; border-radius: 5px; }
+    .snapshot { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 14px 12px; margin: 0; font-size: 15px; line-height: 1.5; }
+    .snapshot dt { color: #777; }
+    .snapshot dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+    .dialog-actions button { min-width: 75px; height: 38px; border: 1px solid #d5d5d5; border-radius: 5px; background: #fff; }
+    .dialog-actions .primary { border-color: #7651f6; background: #7651f6; color: #fff; }
+    .toast { position: fixed; z-index: 9; left: 50%; bottom: 25px; transform: translateX(-50%); padding: 10px 16px; border-radius: 5px; background: #292929; color: #fff; font-size: 14px; box-shadow: 0 5px 18px #0003; }
+    .toast[hidden] { display: none; }
+    .drawer-backdrop { position: fixed; z-index: 10; inset: 0; background: #0006; }
+    .drawer-backdrop[hidden], .plan-drawer[hidden], .drawer-view[hidden] { display: none; }
+    .plan-drawer { position: fixed; z-index: 11; top: 0; right: 0; bottom: 0; width: min(1380px, 85vw); display: flex; flex-direction: column; background: #fff; box-shadow: -8px 0 30px #0002; }
+    .drawer-head { display: flex; align-items: center; gap: 12px; padding: 22px 28px; border-bottom: 1px solid #eee; }
+    .drawer-head h2 { flex: 1; margin: 0; font-size: 22px; }
+    .drawer-head button, .drawer-back { border: 0; background: transparent; color: #7651f6; font-size: 16px; }
+    .drawer-head .drawer-close { color: #666; font-size: 28px; line-height: 1; }
+    .drawer-body { flex: 1; min-height: 0; overflow-y: auto; padding: 24px 28px; }
+    .drawer-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .drawer-toolbar h3, .plan-section h3 { margin: 0; font-size: 18px; }
+    .drawer-primary { min-height: 40px; padding: 0 16px; border: 1px solid #7651f6; border-radius: 6px; background: #7651f6; color: #fff; white-space: nowrap; }
+    .drawer-secondary { min-height: 40px; padding: 0 16px; border: 1px solid #d5d5d5; border-radius: 6px; background: #fff; color: #333; }
+    .drawer-empty { padding: 48px 16px; border: 1px dashed #ddd; border-radius: 8px; color: #888; text-align: center; }
+    .plan-drawer table { min-width: 0; table-layout: auto; }
+    .plan-drawer th { height: auto; padding: 12px; font-size: 14px; }
+    .plan-drawer td { height: auto !important; padding: 13px 12px; font-size: 14px; }
+    .plan-drawer .table-wrap { overflow-x: auto; }
+    .plan-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .plan-links button { padding: 0; border: 0; background: transparent; color: #7651f6; }
+    .plan-links .danger { color: #d4380d; }
+    .plan-section { margin: 0 0 26px; }
+    .plan-section h3 { margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+    .plan-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .plan-field { display: grid; gap: 7px; min-width: 0; font-size: 14px; }
+    .plan-field label { color: #555; }
+    .plan-field input, .plan-field select { width: 100%; height: 42px; padding: 0 10px; border: 1px solid #d5d5d5; border-radius: 5px; background: #fff; font-size: 15px; }
+    .plan-field input:focus, .plan-field select:focus { outline: 2px solid #7651f633; border-color: #7651f6; }
+    .plan-field .hint { color: #999; font-size: 12px; }
+    .plan-scope-field { grid-column: 1 / -1; display: flex; align-items: center; gap: 32px; min-height: 48px; }
+    .plan-scope-title { flex: none; color: #222; font-size: 16px; }
+    .plan-scope-options { display: flex; align-items: center; flex-wrap: wrap; gap: 30px; }
+    .plan-scope-options label { display: inline-flex; align-items: center; gap: 10px; color: #999; font-size: 16px; white-space: nowrap; cursor: not-allowed; }
+    .plan-scope-options input { width: 18px; height: 18px; margin: 0; accent-color: #bfbfbf; cursor: not-allowed; }
+    .plan-price-table { overflow-x: auto; border: 1px solid #eee; border-radius: 6px; }
+    .plan-template-row { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
+    .plan-template-row[hidden] { display: none; }
+    .plan-template-row label { flex: none; font-size: 16px; }
+    .plan-template-row select { flex: 1; min-width: 0; height: 42px; padding: 0 12px; border: 1px solid #d5d5d5; border-radius: 6px; background: #fff; font-size: 15px; }
+    .plan-template-row select:has(option[value=""]:checked) { color: #aaa; }
+    .plan-template-row button { flex: none; }
+    .plan-price-table table { min-width: 850px; }
+    .plan-price-table input { width: 100%; min-width: 82px; height: 36px; padding: 0 7px; border: 1px solid #d5d5d5; border-radius: 5px; }
+    .plan-convert { padding: 0; border: 0; background: transparent; color: #7651f6; font-size: 14px; white-space: nowrap; }
+    .plan-convert:hover { text-decoration: underline; }
+    .plan-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 28px; border-top: 1px solid #eee; }
+    .plan-foot[hidden] { display: none; }
+    @media (max-width: 800px) { .plan-drawer { width: 100vw; } }
+    @media (max-width: 600px) { .drawer-head, .drawer-body, .plan-foot { padding-left: 16px; padding-right: 16px; } .plan-fields { grid-template-columns: 1fr; } .plan-scope-field { align-items: flex-start; flex-direction: column; gap: 12px; } .plan-scope-options { gap: 12px 24px; } .plan-template-row { align-items: stretch; flex-wrap: wrap; } .plan-template-row label { width: 100%; } }
+    @media (max-width: 800px) { body { padding: 0; } .panel { min-height: 100vh; padding: 18px 14px; border-radius: 0; } .toolbar { flex-wrap: wrap; gap: 9px; } h1 { font-size: 21px; } select { height: 40px; font-size: 14px; } .tools { width: 100%; justify-content: flex-end; } .add { height: 42px; min-width: 105px; font-size: 15px; } }
+  }
+:root{color:#222;background:#f2f3f5;font-family:Arial,"PingFang SC",sans-serif;--purple:#7752fa}
+[hidden]{display:none!important}
+header{height:52px;display:flex;align-items:center;background:#061c30;color:#d9dfea;position:sticky;top:0;z-index:9}
+header b{font-size:17px;width:201px;padding-left:15px;color:white;white-space:nowrap}
+header i{background:#d23a56;font-style:normal;font-size:11px;padding:3px;border-radius:2px;vertical-align:2px}header small{color:#a89aed;font-size:11px;font-weight:400}
+header button,header span{color:inherit;background:none;border:none;padding:0 22px;line-height:52px}
+header .current{background:var(--purple);color:white}header em{margin-left:auto;margin-right:22px;font-style:normal}
+.app{grid-template-columns:201px minmax(0,1fr);min-height:calc(100vh - 52px)}
+#side{background:white;top:52px;height:calc(100vh - 52px);padding:0 6px;border-right:1px solid #eee}
+#side small{display:block;font-size:13px;color:#92949b;padding:21px 12px 7px}
+.nav{color:#262626;padding:11px 22px;margin:2px 0;border-radius:6px}.nav.active,.nav:hover{color:#704df4;background:#f2efff}
+#workspace{min-width:0;padding:16px}.main{padding:0}.card,#catalog .panel,#filters{border:0;border-radius:7px;box-shadow:none;background:white}
+#catalog .panel{min-height:0;padding:22px 24px}
+#catalog .toolbar{gap:10px;margin-bottom:18px}
+#catalog h1,.card-head h2{font-size:17px}
+#catalog select,#catalog input,.control{height:34px;min-height:34px;border-radius:5px;font-size:14px;border:1px solid #dedede;padding:4px 10px;background:white}
+#catalog .tools{gap:6px}#catalog .tool{width:29px;height:32px}#catalog .tool svg{width:18px;height:18px}#catalog .add,.btn{min-width:0;min-height:32px;height:auto;padding:6px 15px;border-radius:5px;font-size:14px}
+#catalog .add,.btn.primary{background:var(--purple)}
+#catalog .panel table{min-width:1000px}#catalog .panel th,#catalog .panel td{font-size:14px;padding:12px 10px;overflow-wrap:anywhere;height:auto}
+#catalog .panel th,th{background:#fafafa;color:#222;white-space:nowrap;height:48px}
+#catalog .panel td:last-child,#catalog .panel th:last-child{position:sticky;right:0;background:white;box-shadow:-4px 0 6px #00000006}#catalog .panel th:last-child{background:#fafafa}
+#catalog .product-icon{font-size:16px;height:24px;width:24px;margin-bottom:6px}
+#catalog .product p,#catalog .times p{margin:5px 0;gap:3px;line-height:1.65;display:block}
+#catalog .copy{height:16px;width:16px;vertical-align:middle;margin-left:4px}#catalog .copy svg{width:14px;height:15px}
+#catalog .user,#catalog .badge{font-size:12px;min-height:22px;padding:2px 6px;border-radius:4px}
+#catalog .row-action{font-size:14px;padding:0}#catalog .row-actions{gap:9px}
+#catalog .row-action:nth-child(2){font-weight:600}
+#filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 35px;margin-bottom:16px;padding:28px 30px}
+#filters label{display:grid;align-items:center;grid-template-columns:76px minmax(0,1fr);text-align:right;gap:12px}
+#filters div{text-align:right}#filters select:has(option[value=""]:checked),input::placeholder{color:#bbb}
+#catalog .plan-drawer{height:auto;color:#222;position:fixed;top:0}
+#catalog .plan-drawer table{min-width:0}
+.dialog-back{background:#0007}.dialog{width:min(1150px,95vw);border-radius:7px}.dialog-body{padding:20px 26px}.dialog .card-head{padding:18px 24px 0;border:0}.dialog-foot{border:none}
+th,td{border:1px solid #eee;line-height:1.55}.table-wrap{border:0}.tag.green{background:#f6ffed;color:#389e0d;border:1px solid #b7eb8f}
+.slide{place-items:stretch end;padding:0}.slide .dialog{height:100vh;max-height:100vh;width:min(100vw,max(850px,66vw));border-radius:0}
+.formPane .dialog{width:min(100vw,max(960px,76vw))}
+.slide .card-head{padding:14px 22px;border-bottom:1px solid #eee;justify-content:flex-start}.slide .card-head button{order:-1;color:#777;font-size:16px}
+.slide .card-head h2{font-size:16px}.slide .dialog-body{flex:1;padding:20px 24px}.slide .dialog-foot,.submitbar{border-top:1px solid #eee;justify-content:center;padding:12px;background:white}
+.slide .dialog-foot button,.submitbar button{min-width:110px}
+.slide .trigger-toolbar{margin:10px 0}.formPane .alert{padding:0;background:none;color:#333;margin:0 0 26px}
+.section-label{display:flex;gap:16px;align-items:center;border:0;padding:0;margin:26px 0 22px;font-weight:600}
+.section-label:before,.section-label:after{content:'';height:1px;background:#eee;width:36px}.section-label:after{flex:1}
+.row{gap:10px;margin:22px 0}.row .label{color:#222;width:190px}.formPane .label{width:23%}.formPane .row{margin:20px 0}.radio{margin-right:6px}.radio input{width:16px;height:16px;margin:0;accent-color:var(--purple)}
+.formPane input[type=date]{min-width:155px}
+.formPane #aName,.formPane #gName,.formPane #aCode,.formPane #gCode{width:65%}
+.facts{display:grid;grid-template-columns:23% 1fr;gap:12px 10px}.facts span{text-align:right}.facts b{font-weight:400}
+.notice{background:#eaf6ff;border:1px solid #b6e1ff;padding:10px 14px;border-radius:5px;margin:18px 0}
+#defaultMaterial{width:min(620px,70%)}.submitbar{position:sticky;bottom:0;display:flex;gap:12px;z-index:2}
+body:has(#modal:not(:empty)){overflow:hidden}
+#main .actions:has([data-action="configure-trigger"]){display:grid;justify-items:start;gap:4px;white-space:nowrap}
+#main .actions:has([data-action="configure-trigger"]) button{padding:2px 0}
+#main .phone{height:252px;width:132px;border-width:6px;padding:16px 6px}.phone:before{left:37px}.phone .phone-btn{margin-top:40px}
+#main .card-body:has(#materialName) input.control,#main textarea{width:62%}#main textarea{height:145px}
+@media(max-width:1050px){header span,header em{display:none}#filters{grid-template-columns:repeat(2,1fr)}.app{grid-template-columns:168px minmax(0,1fr)}.nav{width:100%;padding:11px}}
+@media(max-width:760px){.app{display:block}#side{height:auto;position:static}#side small{display:none}.nav{width:auto}#workspace{padding:6px}#filters{grid-template-columns:1fr;gap:8px}.row .label{width:100%;text-align:left}header button{padding:0 6px}.formPane #aName,.formPane #aCode{width:100%}.facts{grid-template-columns:80px 1fr}}
+.toast,#catalog .toast{bottom:auto;top:16px;pointer-events:none}
+#main .language{display:flex;gap:6px;border-bottom:1px solid #eee;margin-bottom:24px}
+.language button{background:white;padding:10px 16px;border:1px solid #eee;border-bottom:0;border-radius:6px 6px 0 0}
+.language .chosen{color:var(--purple);font-weight:600}
+#main .row:has(textarea){align-items:flex-start}
+.formPane .row:has(#aCode) .hint{width:70%;margin:-6px 0 0 calc(23% + 10px)}
+.formPane .row:has(#aCode) .hint:empty{display:none}
+.formPane .row:has(#aStart),.formPane .row:has(#gStart){align-items:flex-start}
+.formPane .row:has(#aStart) label,.formPane .row:has(#gStart) label{line-height:34px}
+#main .phone{height:290px;width:148px}.phone:before{left:45px}
+.phone .phone-btn{position:absolute;bottom:10px;left:8px;right:8px}
+#catalog .panel td:last-child{z-index:1}
+.offer-guide .dialog{width:min(560px,100%);border-radius:9px}
+.offer-guide .dialog-body{padding:14px 24px 6px;line-height:1.75;overflow-wrap:anywhere}
+.offer-guide p{margin:0;text-wrap:pretty}
+.offer-guide p+p{margin-top:8px;color:#585865}
+.offer-guide .dialog-foot{padding:18px 24px 22px;flex-wrap:wrap}
+.offer-guide .card-head button{color:#777}
+#trigger-layer + #back{z-index:24;background:rgba(0,0,0,.33)}
+.promo-all{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+#promoAll,input[name="promoPick"]{width:15px;height:15px;margin:0;vertical-align:middle;accent-color:#7752fa;cursor:pointer}
+.mode-note{margin:-12px 0 20px 200px;color:#737383;font-size:13px;line-height:1.75}
+.mode-note strong{margin:0 4px;color:#51446f;font-weight:500}
+@media(max-width:760px){.mode-note{margin-left:0}}
+.switch-picker .dialog{width:min(1440px,97vw);height:min(90vh,820px);max-height:94vh;border-radius:9px}
+.switch-picker .card-head{padding:19px 24px 0}
+.switch-picker .card-head button{color:#888}
+.switch-picker .dialog-body{display:flex;flex:1;min-height:0;flex-direction:column;padding:20px 40px 0;gap:16px}
+.pick-search{display:grid;grid-template-columns:1fr 1fr 1.2fr .9fr 1.16fr;gap:16px;align-items:center;width:96%}
+.pick-search label{display:flex;align-items:center;white-space:nowrap;min-width:0}
+.pick-search input,.pick-search select,.pick-pages select{height:33px;padding:0 10px;min-width:0;width:100%;flex:1;border:1px solid #dadada;border-radius:6px;background:white;color:#333}
+.pick-search select:has(option[value=""]:checked){color:#bfbfbf}
+.pick-search button{justify-self:start}
+.pick-scroll{flex:1;min-height:165px;overflow:auto;border:1px solid #eee;border-bottom:none;border-radius:7px 7px 0 0}
+.pick-scroll table{min-width:1120px;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.pick-scroll :is(td,th){border:none;border-right:1px solid #eee;border-bottom:1px solid #eee;padding:7px 9px;line-height:2.1;overflow-wrap:anywhere}
+.pick-scroll th{position:sticky;top:0;z-index:1;height:40px;padding-block:4px}
+.pick-scroll tbody tr{cursor:pointer}.pick-scroll tbody tr:hover{background:#fafafa}
+.pick-scroll :is(td,th):last-child{border-right:none}
+.pick-scroll input{accent-color:#7955f5;width:16px;height:16px;margin:0;vertical-align:middle}
+.pick-scroll .pick-discount{line-height:1.85}
+.pick-discount summary{list-style:none;color:#7651f6;text-align:right;cursor:pointer}
+.pick-price{display:grid;grid-template-columns:24% 32% 1fr;gap:5%;align-items:center;white-space:nowrap}
+.pick-price .tag{justify-content:center}
+.tag.sky{background:#e6f4ff;border:1px solid #91caff;color:#1677ff}
+.pick-copy,.pick-pages button{background:none;color:#7651f6;border:none;padding:0 4px}
+.pick-copy svg{width:15px;height:15px;vertical-align:middle}
+.pick-pages{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.pick-pages select{max-width:98px;height:26px;padding:0 5px}
+.pick-pages button{font-size:22px;color:#666}
+#pickNum{color:#7651f6;border:1px solid #7651f6;border-radius:5px;text-align:center;min-width:25px;line-height:24px}
+.switch-picker .dialog-foot{padding:28px 24px 20px}
+@media(max-width:1200px){.pick-search{grid-template-columns:repeat(3,1fr);width:100%}.switch-picker .dialog-body{padding-inline:20px}}
+@media(max-width:700px){.pick-search{grid-template-columns:1fr 1fr;gap:8px}.switch-picker .dialog-body{padding-inline:10px}.pick-search label{display:block}.pick-search input,.pick-search select{display:block}.pick-pages{flex-wrap:wrap}}
+</style>
+<style>
+.record-link{border:0;padding:0;background:none;font:inherit;color:#7651f6;cursor:pointer}
+.record-link:hover{text-decoration:underline}
+.retention-history::backdrop{background:#0006}.retention-history{border:0;border-radius:8px;box-shadow:0 16px 50px #0003;margin:auto;padding:0;width:min(940px,94vw);color:#222}
+.retention-history .card-head{padding:16px 24px}
+.retention-history .card-head h2{margin:0;font-size:17px}
+.retention-history .card-body{padding:16px 24px 26px}
+.retention-history .table-wrap{margin-top:16px}
+.retention-history table{min-width:650px;width:100%}
+.record-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px 24px;font-size:14px;line-height:24px}
+.record-fields>div{display:flex;align-items:baseline;flex-wrap:wrap}
+.record-fields>div>span{color:#888}
+.record-title{font-size:16px;margin:26px 0 20px;padding-bottom:12px;border-bottom:1px dashed #eee}
+.record-title:first-child{margin-top:0}
+</style></head>
+<body><header><b><i>SUB</i> 订阅后台 <small>v1.137.0</small></b><button data-page="catalog">▦　商品</button><button data-page="records">▤　订单</button><span>♙　用户</span><span>⊞　入口</span><span>♧　营销</span><em>Wink　⌄　　刘亮</em></header>
+<div class="app"><aside id="side"><small>商品管理</small><button class="nav" data-page="catalog">个人会员商品</button><small>群组管理</small><button class="nav" data-page="bind">解约挽留配置</button><button class="nav" data-page="material">解约挽留物料管理</button><small>订单管理</small><button class="nav" data-page="records">合约与订单记录</button><small>方案说明</small><button class="nav" data-page="rules">下发规则</button><button class="nav" data-page="overview">方案总览</button></aside><div id="workspace"><section id="catalog">
+  <form id="filters"><label>商品 ID<input name="id" placeholder="请输入"></label><label>商品名称<input name="name" placeholder="请输入"></label><label>三方 ID<input name="thirdId" placeholder="请输入"></label><label>商品状态<select name="status"><option value="">请选择</option><option>已上架</option><option>已下架</option></select></label><label>来源平台<select name="platform"><option value="">请选择</option><option>苹果</option><option>Google</option></select></label><div><button class="btn" type="reset">重置</button> <button class="btn primary">查询</button></div></form><main class="panel">
+    <div class="toolbar">
+      <h1>个人会员商品</h1>
+      <select id="sort-field" aria-label="排序字段"><option value="created">按创建时间</option><option value="updated">按更新时间</option><option value="name">按商品名称</option></select>
+      <select id="sort-order" aria-label="排序顺序"><option value="desc">最近</option><option value="asc">最早</option></select>
+      <div class="tools">
+        <button class="add" id="add" type="button">添加商品</button>
+        <button class="tool" id="refresh" type="button" title="刷新" aria-label="刷新"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 0-2.4 5.7"/></svg></button>
+        <button class="tool" id="density" type="button" title="切换行高" aria-label="切换行高"><svg viewBox="0 0 24 24"><path d="M4 3h16M4 21h16M12 6v12m-3-3 3 3 3-3m-6-6 3-3 3 3"/></svg></button>
+        <button class="tool" id="settings" type="button" title="显示设置" aria-label="显示设置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.3 15 .1.1 1.2 1.1-1.5 2.6-1.6-.5a8 8 0 0 1-2.3 1.3l-.4 1.7h-3l-.4-1.7a8 8 0 0 1-2.3-1.3l-1.6.5L6 16.2l1.2-1.1a8 8 0 0 1 0-2.6L6 11.4l1.5-2.6 1.6.5a8 8 0 0 1 2.3-1.3l.4-1.7h3l.4 1.7a8 8 0 0 1 2.3 1.3l1.6-.5 1.5 2.6-1.2 1.1a8 8 0 0 1-.1 2.5Z" transform="translate(-1.3 -1.8)"/></svg></button>
+        <button class="tool" id="fullscreen" type="button" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <colgroup><col style="width:25%"><col style="width:9%"><col style="width:11%"><col style="width:8%"><col style="width:8%"><col style="width:25%"><col style="width:14%"></colgroup>
+        <thead><tr><th>商品信息</th><th>来源平台</th><th>优惠信息</th><th>商品状态</th><th>三方状态</th><th>操作信息</th><th>操作</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="footer"><span id="count"></span><button class="page active" type="button" aria-label="第 1 页">1</button></div>
+  </main>
+  <dialog id="dialog"><h2 id="dialog-title"></h2><div id="dialog-content"></div><div class="dialog-actions"><button id="dialog-cancel" type="button">取消</button><button class="primary" id="dialog-confirm" type="button">确定</button></div></dialog>
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="plan-drawer" id="plan-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head"><button class="drawer-back" id="drawer-back" type="button" hidden>‹ 返回列表</button><h2 id="drawer-title">未来价格计划</h2><button class="drawer-close" id="drawer-close" type="button" aria-label="关闭抽屉">×</button></div>
+    <div class="drawer-body"><div class="drawer-view" id="plan-list-view"><div class="drawer-toolbar"><h3>未来价格计划列表</h3><button class="drawer-primary" id="plan-add" type="button">＋ 添加未来价格计划</button></div><div id="plan-list"></div></div><div class="drawer-view" id="plan-form-view" hidden></div></div>
+    <div class="plan-foot" id="plan-foot" hidden><button class="drawer-secondary" id="plan-cancel" type="button">取消</button><button class="drawer-primary" id="plan-save" type="button">保存计划</button></div>
+  </aside>
+  <div class="toast" id="ref-toast" role="status" hidden></div>
+  </section><main class="main" id="main"></main></div></div><div id="modal"></div><div id="toast" class="toast" hidden></div>
+<script>
+const state={page:'catalog',appleTab:'material',googleTab:'retention',appleMode:'promotion',appleProduct:null,appleEnabled:true,defaultMaterial:null,triggerProducts:[{productId:'7522858918813650875',targetIds:['7522858918813650875']},{productId:'7522857116612023001',targetIds:[]}],activeTriggerId:null,pendingRetentionSelection:null,appleMaterial:'促销优惠挽留物料',googleOffers:[{id:'RET-G-201',name:'Google 月卡挽留优惠',product:'Google 连续包月会员',status:'已同步',paid:2,frequency:'多次，冷却 12 天',eligibility:'尝试取消订阅的用户-默认规则'}],materialType:'promotion'};
+const products=[{name:'连续包月会员',id:'7522858918813650875',status:'正常',region:'中国大陆'},{name:'连续包季会员',id:'7522856100903031002',status:'正常',region:'中国大陆'},{name:'连续包年会员',id:'7522857116612023001',status:'正常',region:'中国大陆'},{name:'已下架会员',id:'7522854100903031004',status:'下架',region:'中国大陆'}];
+const promos=[{id:'PROMO-A-301',code:'monthly_20off',name:'月卡新客 8 折',product:'连续包月会员',region:'中国大陆',status:'生效中',discount:'首期 8 折',legacy:true,priority:10},{id:'PROMO-A-302',code:'quarter_30off',name:'季卡限时 7 折',product:'连续包季会员',region:'中国大陆',status:'生效中',discount:'首期 7 折',legacy:true,priority:10},{id:'PROMO-A-303',code:'year_40off',name:'年卡 6 折',product:'连续包年会员',region:'中国大陆',status:'生效中',discount:'首期 6 折',legacy:true,priority:20},{id:'PROMO-A-304',code:'monthly_winback',name:'月卡续订 7 折',product:'连续包月会员',region:'中国大陆',status:'生效中',discount:'首期 7 折',usage:'both',paid:1,frequency:'multiple',cooldown:6,priority:20},{id:'PROMO-A-305',code:'year_winback',name:'年卡挽留 6 折',product:'连续包年会员',region:'中国大陆',status:'生效中',discount:'首期 6 折',usage:'retention',paid:6,frequency:'once',cooldown:null,priority:10}];
+const eligibleOffers=p=>promos.filter(o=>belongs(o,p)&&o.status==='生效中'&&['both','retention'].includes(o.usage)).sort((a,b)=>a.priority-b.priority);
+
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(s){let t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.hidden=true,2400)}
+function modal(title,body,foot='',base=false){
+ const root=$('#modal');
+ if(base)root.replaceChildren();
+ const parent=$('#trigger-layer');
+ if(parent){
+   parent.inert=true;
+   $('#back')?.remove();
+ }else root.replaceChildren();
+ const layer=document.createElement('div');
+ layer.id=base?'trigger-layer':'back';
+ layer.className='dialog-back';
+ layer.innerHTML=`<div class="dialog" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="card-head"><h2>${title}</h2><button class="btn link" aria-label="关闭" data-action="close">✕</button></div><div class="dialog-body">${body}</div><div class="dialog-foot">${foot||'<button class="btn" data-action="close">关闭</button>'}</div></div>`;
+ root.append(layer);
+ layer.addEventListener('click',e=>{if(e.target===layer)closeModal()});
+ if(parent)layer.querySelector('button').focus({preventScroll:true});
+}
+function rollbackPendingSelection(){state.pendingRetentionSelection=null}
+function closeModal(keepDraft=false){
+ const parent=$('#trigger-layer');
+ if(parent && $('#back') && !keepDraft){
+   if(state.pendingRetentionSelection && !$('#back').classList.contains('offer-guide')){
+     guideNoOffer();
+     return;
+   }
+   rollbackPendingSelection();
+   $('#back').remove();
+   parent.inert=false;
+   parent.querySelector('[data-action="pick-product"]').focus({preventScroll:true});
+   return;
+ }
+ rollbackPendingSelection();
+ if(!keepDraft)state.draft=null;
+ $('#modal').replaceChildren();
+}
+function card(title,body,action=''){return `<section class="card"><div class="card-head"><h2>${title}</h2>${action}</div><div class="card-body">${body}</div></section>`}
+function usageTag(u){return u==='both'?'<span class="tag green">正常购买 + 挽留</span>':u==='retention'?'<span class="tag orange">仅挽留</span>':'<span class="tag gray">仅正常购买</span>'}function tag(s){let c=s==='生效中'||s==='正常'||s==='已同步'?'green':s==='下架'?'red':s==='未配置'?'orange':'gray';return `<span class="tag ${c}">${s}</span>`}
+function overview(){return `<div class="topline"><div><div class="eyebrow">SOLUTION WALKTHROUGH</div><h1 class="title">解约挽留方案 Demo</h1><p class="sub">按平台查看配置路径、核心规则和接受挽留后的记录。点击左侧导航开始演示。</p></div><span class="topbadge">基于最新结论更新</span></div><div class="kpi"><div class="mini">苹果挽留模式<strong>3 种</strong><p>促销优惠 &gt; 切换订阅 &gt; 文案挽留</p></div><div class="mini">苹果同商品触发<strong>可多次</strong><p>按具体优惠的频次与冷却期判断</p></div><div class="mini">Google 挽留优惠<strong>独立类型</strong><p>与自定义优惠并列配置</p></div></div>${card('本次改动范围',`<div class="grid"><div class="mini"><h3>苹果侧</h3><p>物料新增促销优惠模式；配置挽留商品；配置优惠适用场景，支持正常购买与挽留共用、仅挽留、仅正常购买；复用唯一促销 code。</p><button class="btn primary" data-page="bind">查看苹果流程</button></div><div class="mini"><h3>Google 侧</h3><p>新增独立挽留优惠列表与配置表单；后台创建并同步 Google，优惠下发由 Google 控制。</p><button class="btn primary" data-page="catalog">前往商品列表</button></div></div>`)}${card('演示关键状态',`<div class="steps"><span class="step">物料配置</span><span class="arrow">→</span><span class="step">挽留商品配置</span><span class="arrow">→</span><span class="step">促销优惠适用场景与规则</span><span class="arrow">→</span><span class="step">资格与优先级</span><span class="arrow">→</span><span class="step">合约 / 订单记录</span></div><p class="hint">苹果同一商品可多次触发解约挽留；促销优惠是否可重复享受，由该优惠的频次和冷却期控制。</p>`)}`}
+function appleMaterial(){return card('解约挽留物料添加',`${section('基础信息')}<div class="row"><label class="label req">挽留物料名称</label><input class="control" id="materialName" value="${esc(state.appleMaterial)}"></div><div class="row"><span class="label req">挽留类型</span><label class="radio"><input type="radio" name="materialType" value="copy" ${state.materialType==='copy'?'checked':''}>文案提示挽留</label><label class="radio"><input type="radio" name="materialType" value="switch" ${state.materialType==='switch'?'checked':''}>切换订阅商品</label><label class="radio"><input type="radio" name="materialType" value="promotion" ${state.materialType==='promotion'?'checked':''}>促销优惠</label></div><div class="section-label">多语言文案</div><div class="language">${Object.keys(copies).map(x=>`<button data-language="${x}" class="${language===x?'chosen':''}">${x}</button>`).join('')}<button data-action="add-language">＋ 添加语言</button></div><div class="row"><label class="label req">默认挽留标题文案</label><input class="control" id="copyTitle" value="${esc(copies[language][0])}"></div><div class="row"><label class="label req">默认挽留内容文案</label><textarea class="control" id="copyText">${esc(copies[language][1])}</textarea></div><div class="actions"><button class="btn primary" data-action="save-material">保存物料</button><button class="btn" data-page="bind">下一步：配置挽留商品</button></div>`)}
+function currentTrigger(){return state.draft||state.triggerProducts.find(t=>t.productId===state.activeTriggerId)}
+function appleBind(){return card('解约挽留配置',`<div class="row"><span class="label">开启解约挽留</span><label class="switch"><input id="appleEnabled" type="checkbox" ${state.appleEnabled?'checked':''}><span></span></label><span class="hint">关闭后不触发任何挽留模式</span></div><div id="bindContent" style="display:${state.appleEnabled?'block':'none'}"><div class="row"><span class="label req">挽留模式</span><label class="radio"><input name="appleMode" type="radio" value="copy" ${state.appleMode==='copy'?'checked':''}>文案提示挽留</label><label class="radio"><input name="appleMode" type="radio" value="switch" ${state.appleMode==='switch'?'checked':''}>切换订阅商品</label><label class="radio"><input name="appleMode" type="radio" value="promotion" ${state.appleMode==='promotion'?'checked':''}>促销优惠</label></div><div class="mode-note">同一商品可配置多种挽留模式。系统按<strong>促销优惠 &gt; 切换订阅商品 &gt; 文案提示挽留</strong>的优先级依次判断。<br>若当前模式不满足触发条件，系统会继续尝试下一种已配置的模式。</div><div class="row" style="align-items:flex-start"><span class="label">示意图</span><div class="phone"><h4>确认取消订阅</h4><p>取消后，会员权益将在当前订阅周期结束时失效。</p><div class="offer-preview">${state.appleMode==='promotion'?'继续订阅，享受专属优惠':state.appleMode==='switch'?'切换订阅，节省更多':'继续享受会员权益'}</div><div class="phone-btn">保留订阅</div></div></div><div class="row"><span class="label req">默认挽留物料</span><select class="control" id="defaultMaterial">${[state.appleMaterial,'切换订阅物料','文案提示挽留物料'].map(x=>`<option ${state.defaultMaterial===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div><div class="trigger-toolbar"><h3>可触发挽留的商品列表</h3><div class="actions"><button class="btn primary" data-action="add-trigger">添加商品</button><span>已选中 ${state.triggerProducts.length} 个商品</span></div></div><div class="table-wrap"><table><thead><tr><th>订阅等级</th><th>商品基本信息</th><th>订阅信息</th><th>会员信息</th><th>商品状态</th><th>默认挽留物料绑定状态</th><th>操作</th></tr></thead><tbody>${state.triggerProducts.length?state.triggerProducts.map(t=>{let p=products.find(x=>x.id===t.productId),target=t.targetIds?.length;return `<tr class="trigger-row"><td>2</td><td><strong>${p.name}</strong><div class="hint">ID：${p.id}</div></td><td>订阅类型：续期<div class="hint">订阅周期：${p.name.includes('年')?'包年':p.name.includes('季')?'包季':'包月'}</div></td><td>会员名称：Wink会员<div class="hint">会员类型：普通会员</div></td><td>${tag(p.status)}</td><td>${target||state.appleMode==='copy'?tag('已配置'):tag('未配置')}</td><td><div class="actions"><button class="btn link" data-action="product-detail" data-id="${p.id}">商品详情</button>${state.appleMode==='copy'?'':`<button class="btn link" data-action="configure-trigger" data-id="${p.id}">挽留商品配置</button>`}<button class="btn link danger" data-action="remove-trigger" data-id="${p.id}">删除</button></div></td></tr>`}).join(''):'<tr><td colspan="7" class="empty">暂无可触发商品，请点击“添加商品”</td></tr>'}</tbody></table></div></div><div class="submitbar"><button class="btn" data-action="cancel-bind">取消</button><button class="btn primary" data-action="save-bind">提交</button></div>`)}
+function appleRules(){let options=promos.filter(o=>o.status==='生效中'&&(o.usage==='both'||o.usage==='retention')).sort((a,b)=>a.priority-b.priority);return `${card('触发与下发规则',`<div class="alert">同一商品可以多次触发解约挽留。促销优惠能否再次享受，取决于该优惠设置的一次性或多次享受规则，以及冷却期是否结束。</div><div class="grid"><div class="mini"><h3>模式优先级</h3><p>促销优惠 → 切换订阅 → 文案挽留。高优先级未满足条件时，继续判断下一模式。</p></div><div class="mini"><h3>优惠下发前提</h3><p>挽留商品状态正常，促销优惠生效且适用于挽留；再判断付费订阅时长、频次和冷却期。</p></div><div class="mini"><h3>同商品价格保护</h3><p>若优惠后的下期代扣金额未低于正常下期代扣金额，建议不下发。</p></div><div class="mini"><h3>跨商品价格保护</h3><p>折算后的下期代扣金额未低于正常下期代扣金额，建议不下发。</p></div></div><div class="section-label">模拟规则判断</div><div class="row"><label class="label">演示优惠</label><select class="control" id="ruleOffer">${options.map(o=>`<option value="${o.id}">${esc(o.name)} · ${o.frequency==='multiple'?`多次，冷却 ${o.cooldown} 个月`:'一次性'}</option>`).join('')}</select></div><div class="row"><span class="label">是否享受过该优惠</span><label class="radio"><input type="radio" name="used" value="no" checked>否</label><label class="radio"><input type="radio" name="used" value="yes">是</label></div><div class="row"><span class="label">冷却期</span><label class="radio"><input type="radio" name="coolPassed" value="yes" checked>已结束</label><label class="radio"><input type="radio" name="coolPassed" value="no">未结束</label></div><div class="row"><span class="label">商品 / 优惠状态</span><label class="radio"><input type="radio" name="normal" value="yes" checked>均正常</label><label class="radio"><input type="radio" name="normal" value="no">存在异常</label></div><div class="row"><span class="label">折后下期金额</span><label class="radio"><input type="radio" name="cheaper" value="yes" checked>低于正常金额</label><label class="radio"><input type="radio" name="cheaper" value="no">未降低</label></div><button class="btn primary" data-action="evaluate">查看判断结果</button><div id="ruleResult" style="margin-top:16px"></div>`)}${card('接受挽留后',`<p>继续订阅当前商品：沿用原合约，合约及后续优惠扣费订单记录优惠 ID 和“挽留优惠”标记。</p><p>切换到其他商品：解约旧合约并创建新合约，新合约关联旧合约，记录优惠 ID 和“挽留优惠”标记。</p><button class="btn" data-page="records">查看记录示例</button>`)}`}
+// 按发起解约的合约归档，最后一列记录承接合约。
+const contractExamples={
+ 'CONTRACT-A-002':{item:0,history:[
+  ['2025-01-10 11:30:08','文案挽留','--','CONTRACT-A-002'],
+  ['2025-03-15 16:21:40','促销优惠','月卡续订 7 折','CONTRACT-A-002'],
+  ['2025-06-20 09:18:32','促销优惠','年卡挽留 6 折','CONTRACT-A-003']
+ ]},
+ 'CONTRACT-A-003':{item:2,history:[]},
+ 'CONTRACT-A-001':{item:0,history:[
+  ['2026-09-15 14:20:16','文案挽留','--','CONTRACT-A-001'],
+  ['2026-12-20 08:50:01','促销优惠','月卡续订 7 折','CONTRACT-A-001']
+ ]},
+ 'CONTRACT-A-004':{item:2,history:[
+  ['2026-12-18 12:30:11','切换订阅','--','CONTRACT-A-005']
+ ]},
+ 'CONTRACT-A-005':{item:1,history:[]},
+ 'CONTRACT-G-001':{item:0,history:[
+  ['2026-12-11 17:38:23','Google 挽留优惠','Google 月卡挽留优惠','CONTRACT-G-001']
+ ]},
+ 'CONTRACT-A-006':{item:0,history:[]}
+};
+for(const [id,c] of Object.entries(contractExamples)){
+ const target=c.history.at(-1)?.[3];
+ if(target && target!==id){
+  c.next=target;
+  contractExamples[target].source=id;
+ }
+}
+const orderExamples=[
+ ['ORDER-A-102','CONTRACT-A-002','月卡续订 7 折',true,'¥21.00','PROMO-A-304'],
+ ['ORDER-A-103','CONTRACT-A-003','年卡挽留 6 折',true,'¥160.80','PROMO-A-305'],
+ ['ORDER-A-104','CONTRACT-A-004','无',false,'¥268.00'],
+ ['ORDER-A-105','CONTRACT-A-005','无',false,'¥78.00'],
+ ['ORDER-A-101','CONTRACT-A-001','月卡续订 7 折',true,'¥21.00','PROMO-A-304'],
+ ['ORDER-G-201','CONTRACT-G-001','Google 月卡挽留优惠',true,'¥24.00','RET-G-201'],
+ ['ORDER-A-106','CONTRACT-A-006','月卡续订 7 折',false,'¥21.00','PROMO-A-304'],
+ ['ORDER-A-107','CONTRACT-A-003','无',false,'¥268.00']
+].map(([id,contract,discount,used,paid,offer='--'])=>({id,contract,discount,used,paid,offer}));
+const recordLink=(id,label=id)=>`<button class="record-link" data-action="record" data-id="${id}">${label}</button>`;
+const orderDiscount=o=>o.discount+(o.used?' <span class="tag">解约挽留</span>':'');
+const contractSource=c=>c.source?'解约挽留新签（原合约 '+recordLink(c.source)+'）':'正常签约';
+function retentionCount(id,c){
+ return c.history.length?`${c.history.length} 次　<button class="record-link" data-action="history" data-id="${id}">查看记录</button>`:'0 次'
+}
+function showRetentionHistory(id){
+ const history=contractExamples[id].history;
+ const rows=history.slice().reverse().map(([time,mode,offer,target])=>{
+  const same=target===id;
+  return `<tr><td>${esc(time)}</td><td>${esc(mode)}</td><td>${esc(offer)}</td><td>${same?'沿用原合约':'新签合约'}</td><td>${same?'本合约':recordLink(target)}</td></tr>`
+ }).join('');
+ const panel=document.createElement('dialog');
+ panel.className='retention-history';
+ panel.innerHTML=`<div class="card-head"><h2>挽留成功记录</h2><button class="btn link" aria-label="关闭">✕</button></div>
+ <div class="card-body"><div class="muted">发起解约的合约 ID　${id}　　共 ${history.length} 次</div>
+ <div class="table-wrap"><table><thead><tr><th>挽留时间</th><th>挽留方式</th><th>挽留优惠</th><th>挽留结果</th><th>承接合约 ID</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+ panel.querySelector('button').onclick=()=>panel.close();
+ panel.addEventListener('click',e=>{if(e.target.closest('[data-action=record]'))panel.close()});
+ panel.onclose=()=>panel.remove();
+ panel.onkeydown=e=>{if(e.key==='Escape')e.stopPropagation()};
+ document.body.append(panel);
+ panel.showModal()
+}
+function records(){
+ const rows=orderExamples.map(o=>{
+  const c=contractExamples[o.contract];
+  return `<tr><td>${recordLink(o.id)}<div class="hint">${o.id.startsWith('ORDER-G')?'Google':'苹果'} · ${products[c.item].name}</div></td><td>${orderDiscount(o)}</td><td>${recordLink(o.contract)}</td><td>${contractSource(c)}</td><td>${retentionCount(o.contract,c)}</td><td>${recordLink(o.id,'订单详情')}</td></tr>`
+ }).join('');
+ return card('合约与订单记录',`<div class="table-wrap"><table><thead><tr><th>订单 ID</th><th>订单优惠</th><th>合约 ID</th><th>合约来源</th><th>挽留成功次数</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table></div>`)
+}
+function openRecord(id){
+ const o=orderExamples.find(x=>x.id===id),cid=o?.contract||id,c=contractExamples[cid];
+ const google=cid.startsWith('CONTRACT-G'),product=products[c.item],cycle=['1 个月','3 个月','1 年'][c.item];
+ const fields=entries=>'<div class="record-fields">'+entries.map(([k,v])=>`<div><span>${k}：</span><div>${v}</div></div>`).join('')+'</div>';
+ const group=(name,entries)=>`<h3 class="record-title">${name}</h3>`+fields(entries);
+ const contractFields=[
+ ['合约 ID',o?recordLink(cid):cid],['合约状态',c.next?'已解约':'已签约'],
+ ['合约来源',contractSource(c)],['挽留成功次数',retentionCount(cid,c)]
+ ];
+
+ const orderBlock=o?fields([
+ ['订单优惠',orderDiscount(o)],['订单 ID',o.id],['订单种类','普通订单'],
+ ['优惠 ID',o.offer],['实际支付金额',o.paid]
+ ]):'';
+ const itemBlock=group('商品信息',[['商品名称',product.name],['支付渠道',google?'Google':'苹果'],['商品类型','续期订阅'],['订阅周期',cycle]]);
+ const contractBlock=group('合约信息',contractFields);
+ const related=orderExamples.filter(x=>x.contract===cid);
+ drawer(o?'当前订单状态：已发货':'合约详情',`<div class="record-detail">${o?orderBlock+itemBlock+contractBlock:contractBlock+itemBlock+(related.length?group('关联订单',related.map(x=>[x.used?'挽留优惠订单':'普通订单',recordLink(x.id)])):'')}</div>`);
+}
+
+let active=null,refreshCatalog;
+const today=()=>new Date().toLocaleDateString('sv-SE');
+const catalogRows=[products[0],{name:'Google 连续包月会员',id:'7529014757916170959'},products[1],{name:'Google 连续包年会员',id:'7529008858585654842'},products[2]].map((p,i)=>({...p,channel:i%2?'IAB 支付（Google）':'IAB 支付（苹果）',thirdId:'com.meitu.wink.subscription.vip'+(58-i),created:'2026-11-02 11:1'+(5-i)+':34'}));
+const belongs=(o,p)=>o.productId?o.productId===p.id:o.product===p.name;
+const googleRow=p=>p.channel?.includes('Google');
+const offerCounts=p=>googleRow(p)?[['挽留优惠',state.googleOffers.filter(o=>belongs(o,p)).length]]:[['促销优惠',promos.filter(o=>belongs(o,p)).length]];
+function renameOffers(row,name){
+ for(const o of [...promos,...state.googleOffers])if(belongs(o,row)){o.productId=row.id;o.product=name}
+ const p=products.find(x=>x.id===row.id);if(p)p.name=name
+}
+function render(){
+ const page=state.page;
+ $('#catalog').hidden=page!=='catalog';$('#main').hidden=page==='catalog';
+ if(page==='catalog')refreshCatalog();
+ else $('#main').innerHTML=({overview,records,material:appleMaterial,bind:appleBind,rules:appleRules}[page])();
+ document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+ document.querySelectorAll('header button').forEach(x=>x.classList.toggle('current',x.dataset.page===(page==='records'?'records':'catalog')))
+}
+function section(label){return '<h3 class="section-label">'+label+'</h3>'}
+function info(p){return section('商品信息')+'<div class="facts"><span>商品名称</span><b>'+esc(p.name)+'</b><span>订阅周期</span><b>'+(p.name.includes('年')?'1 年':p.name.includes('季')?'3 个月':'1 个月')+'</b><span>投放地区</span><b>所有地区</b></div>'}
+function drawer(title,html,foot='',form=false){
+ modal(title,html,foot);
+ const back=$('#back');back.classList.add('slide',form?'formPane':'listPane');
+ if(!foot)back.querySelector('.dialog-foot').remove();
+ if(form&&active)back.querySelector('.dialog-foot button').dataset.action='offers-back'
+}
+function showOffers(row){
+ active=row;
+ const g=googleRow(row);
+ const title=g?'挽留优惠':'促销优惠';
+ const items=(g?state.googleOffers:promos).filter(o=>belongs(o,row));
+ drawer('设置'+title,'<div class="trigger-toolbar"><h3>'+title+'列表</h3><div class="actions">'+(!g?'<button class="btn" data-action="batch-enable" '+(!items.length?'disabled':'')+'>批量设置适用场景</button>':'')+('<button class="btn primary" data-action="'+(g?'new-google-offer':'new-promo')+'">添加'+title+'</button>')+'</div></div><p class="muted">'+esc(row.name)+'　｜　商品 ID　'+row.id+'</p><div class="table-wrap"><table><thead><tr><th>编号 / 优惠名称</th><th>'+(g?'优惠类型':'适用场景')+'</th><th>生效时间</th><th>生效地区</th><th>'+(g?'同步状态':'优先级')+'</th><th>操作</th></tr></thead><tbody>'+ (items.map(o=>'<tr><td>'+esc(o.name)+'<div class="hint">'+esc(o.code||o.id)+'</div></td><td>'+(g?'挽留优惠':usageTag(o.usage))+'</td><td>'+(o.start||'2026-11-01')+'<div class="hint">至 '+(o.end||'长期有效')+'</div></td><td>'+(o.region||'所有地区')+'</td><td>'+(g?tag(o.status):o.priority||'—')+'</td><td><button class="btn link" data-action="'+(g?'google-detail':'edit-promo')+'" data-promo="'+o.id+'">'+(g?'查看详情':'编辑')+'</button></td></tr>').join('')||'<tr><td colspan="6" class="empty">暂无数据</td></tr>')+'</tbody></table></div><div class="notice">ⓘ　'+(g?'挽留优惠同步至 Google 后台，由 Google 判断是否下发。':'历史促销优惠默认仅用于正常购买。用于解约挽留时，请设置适用场景并补充挽留规则。')+'</div>')
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action]');if(!b)return;
+ const a=b.dataset.action;
+ if(a==='offers-back')showOffers(active);
+ 
+ if(a==='google-detail'){
+ const o=state.googleOffers.find(x=>x.id===b.dataset.promo);
+ drawer('挽留优惠详情',info(active)+section('优惠属性')+'<p>'+esc(o.name)+'　'+esc(o.code||o.id)+'</p><p>'+o.eligibility+'</p><p>付费满 '+o.paid+' 个月　'+o.frequency+'</p><p>付款方案　'+(o.paymentPlan||'预付')+'</p><p>'+(o.method||'周期性付款')+'　'+(o.periods||3)+' 期</p>', '<button class="btn" data-action="offers-back">返回列表</button>',true)
+ }
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').firstElementChild)closeModal()})
+function radioGroup(id,items,selected){
+ return '<input type="hidden" id="'+id+'" value="'+esc(selected)+'">'+items.map(x=>'<label class="radio"><input type="radio" data-field="'+id+'" name="'+id+'Choice" value="'+x+'" '+(x===selected?'checked':'')+'>'+x+'</label>').join('')
+}
+function regionFields(k,value='所有地区'){
+ const all=value==='所有地区'||value==='全部地区';
+ return radioGroup(k+'Scope',['所有地区','部分地区'],all?'所有地区':'部分地区')+'<select class="control" id="'+k+'Region" '+(all?'hidden':'')+'>'+['所有地区','中国大陆','美国'].map(x=>'<option '+(x===(all?'所有地区':value)?'selected':'')+' '+(x==='所有地区'?'hidden':'')+'>'+x+'</option>').join('')+'</select>'
+}
+const copies={'简体中文（CH）':['继续订阅，享受专属优惠','继续享受会员权益，下一订阅周期可享专属优惠。']};
+let language='简体中文（CH）';
+function rememberCopy(){
+ copies[language]=[$('#copyTitle').value,$('#copyText').value];
+ state.appleMaterial=$('#materialName').value.trim()||state.appleMaterial
+}
+document.addEventListener('change',e=>{
+ const key=e.target.dataset.field;if(!key)return;
+ $('#'+key).value=e.target.value;
+ if(key==='aMethod')setTerms();
+ if(key.endsWith('Scope')){
+ const region=$('#'+key[0]+'Region');region.hidden=e.target.value==='所有地区';region.value=region.hidden?'所有地区':'中国大陆'
+ }
+})
+document.addEventListener('click',e=>{
+ let b=e.target.closest('[data-language]');if(!b)return;
+ rememberCopy();language=b.dataset.language||$('#newLanguage').value;copies[language]??=['',''];closeModal();render()
+})
+
+function triggerPicker(){modal('添加可触发挽留的商品',`<p class="hint">支持多选；已在列表中的商品不可重复添加。</p><div class="table-wrap"><table><thead><tr><th>选择</th><th>商品基本信息</th><th>订阅信息</th><th>商品状态</th></tr></thead><tbody>${products.map(p=>`<tr><td><input type="checkbox" name="triggerPick" value="${p.id}" ${state.triggerProducts.some(t=>t.productId===p.id)||p.status!=='正常'?'disabled':''}></td><td>${p.name}<div class="hint">${p.id}</div></td><td>${p.name.includes('年')?'包年':p.name.includes('季')?'包季':'包月'} · 续期</td><td>${tag(p.status)}</td></tr>`).join('')}</tbody></table></div>`,`<button class="btn" data-action="close">取消</button><button class="btn primary" data-action="save-trigger-picks">添加选中商品</button>`)}
+const modeDrafts={
+ promotion:{defaultMaterial:null,triggerProducts:state.triggerProducts},
+ switch:{defaultMaterial:'切换订阅物料',triggerProducts:[]},
+ copy:{defaultMaterial:'文案提示挽留物料',triggerProducts:[]}
+};
+const savedModes=structuredClone(modeDrafts);
+let savedEnabled=state.appleEnabled;
+function cacheMode(){
+ const {defaultMaterial,triggerProducts}=state;
+ modeDrafts[state.appleMode]={defaultMaterial,triggerProducts};
+}
+function changeMode(mode){
+ cacheMode();
+ Object.assign(state,modeDrafts[mode],{appleMode:mode,activeTriggerId:null,draft:null});
+ render();
+}
+function saveBind(){
+ cacheMode();
+ savedModes[state.appleMode]=structuredClone(modeDrafts[state.appleMode]);
+ savedEnabled=state.appleEnabled;
+}
+function triggerConfigModal(){
+ const t=currentTrigger(),promo=state.appleMode==='promotion';
+ const materials=[state.defaultMaterial||state.appleMaterial,'切换订阅物料','文案提示挽留物料'];
+ modal('挽留商品配置',`<div class="actions" style="margin-bottom:18px"><span class="req">添加挽留商品</span><button class="btn primary" data-action="pick-product">添加商品</button></div>
+ <div class="table-wrap"><table><thead><tr><th>订阅等级</th><th>商品基本信息</th><th>订阅信息</th><th>会员信息</th><th>商品状态</th><th>默认挽留物料绑定状态</th>${promo?'<th>挽留可用优惠</th>':''}<th>操作</th></tr></thead>
+ <tbody>${t.targetIds?.length?targetRows(t):'<tr><td colspan="8" class="empty">暂无商品，请点击「添加商品」选择</td></tr>'}</tbody></table></div>
+ <div class="actions" style="margin-top:24px"><span class="req">挽留物料</span><select class="control" id="targetMaterial" style="flex:1"><option value="">使用默认物料（${esc(materials[0])}）</option>${[...new Set(materials)].map(x=>`<option ${x===t.material?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`,`<button class="btn" data-action="close">取消</button><button class="btn primary" data-action="finish-trigger-config">保存</button>`,true)
+}
+function productOptions(){
+ const domestic=products.slice(0,3).map((p,i)=>({
+  ...p,third:catalogRows.find(x=>x.id===p.id).thirdId,cycle:['1 个月','3 个月','1 年'][i],
+  price:[30,78,268][i],currency:'¥',member:'Wink会员',platform:'苹果',pay:'IAB 支付（苹果）',
+  offers:promos.filter(o=>belongs(o,p)&&o.status==='生效中').map(o=>o.name)
+ }));
+ const overseas=[
+ {id:'7506656485045468594',name:'俄罗斯-SVIP连续包年（7天试用）',third:'wink.ru.svip.annual',cycle:'1 年',member:'Wink SVIP',price:5190,intro:'免费试用 7 天'},
+ {id:'7501563907220471678',name:'俄罗斯-VIP连续包月',third:'wink.ru.vip.monthly',cycle:'1 个月',member:'Wink会员',price:799}
+ ].map(x=>({...x,region:'俄罗斯',currency:'₽',platform:'DukPay',pay:'DukPay 支付（海外）',offers:[]}));
+ return (state.appleMode==="promotion"?domestic:[...overseas,...domestic]).map(p=>({...p,kind:'普通商品'}))
+}
+function selectedTargets(t){
+ const list=productOptions();
+ return (t.targetIds||[]).map(id=>list.find(p=>p.id===id)).filter(Boolean)
+}
+function targetRows(t){
+ return selectedTargets(t).map(p=>`<tr><td>${p.member==='Wink SVIP'?1:2}</td><td>${esc(p.name)}<div class="hint">${p.id}</div></td><td>续期 · ${p.cycle}</td><td>${p.member}</td><td>${tag('正常')}</td><td>${t.material?'自定义':'使用默认物料'}</td>${state.appleMode==='promotion'?`<td>${offerCount(p)}</td>`:''}<td><button class="btn link danger" data-action="remove-switch"  data-id="${p.id}">删除</button></td></tr>`).join('')
+}
+function productPicker(){
+ const t=currentTrigger(),all=productOptions(),selected=new Set(t.targetIds||[]);
+ const field=(key,label,values)=>`<label>${label}：${values?`<select name="${key}"><option value="">${key==='pay'?'请选择':''}</option>${values.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:`<input name="${key}" placeholder="请输入" autocomplete="off">`}</label>`;
+ const options=k=>[...new Set(all.map(p=>p[k]))];
+ modal('选择商品',`<form class="pick-search">
+ ${field('name','商品名称')}${field('id','商品 ID')}${field('third','第三方商品 ID')}
+ ${field('cycle','订阅周期',options('cycle'))}${field('discount','优惠类型',['推介优惠','促销优惠','买赠优惠','商品加购','自定义优惠','无优惠'])}
+ ${field('kind','商品扩展类型',options('kind'))}${field('platform','来源平台',options('platform'))}${field('pay','支付渠道',options('pay'))}
+ <button class="btn primary" type="submit">查 询</button></form>
+ <div class="pick-scroll"><table><colgroup><col style="width:36px"><col style="width:27%"><col style="width:12%"><col style="width:15%"><col style="width:11%"><col></colgroup>
+ <thead><tr><th></th><th>商品基本信息</th><th>订阅信息</th><th>会员信息</th><th>优惠信息</th><th>商品价格</th></tr></thead><tbody></tbody></table></div>
+ <div class="pick-pages"><span id="pickTotal"></span><button id="pickPrev" aria-label="上一页">‹</button><span id="pickNum"></span><button id="pickNext" aria-label="下一页">›</button><select aria-label="每页条数" id="pickSize"><option value="20">20 条/页</option><option value="10">10 条/页</option><option value="2">2 条/页</option></select></div>`,
+ '<button class="btn" data-action="close">取消</button><button class="btn primary" id="confirmSwitch">确定</button>');
+ const box=$('#back');box.classList.add('switch-picker');
+ const form=box.querySelector('form'),body=box.querySelector('tbody'),size=$('#pickSize');
+ let page=1,rows=all;
+ const copy=value=>`<button class="pick-copy" aria-label="复制${esc(value)}" data-copy="${esc(value)}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M5 4h8v11H5zM3 12H2V1h8v1"/></svg></button>`;
+ function paint(){
+  const limit=Number(size.value),start=(page-1)*limit;
+  body.innerHTML=rows.slice(start,start+limit).map(p=>{
+   const price=label=>`<div class="pick-price"><span class="tag ${label==='默认价格'?'green':'sky'}">${label}</span><span>原价：　<span class="muted">${p.currency} 无</span></span><span>实际价格：　${p.currency} ${p.price.toFixed(2)}</span></div>`;
+   return `<tr><td><input aria-label="选择${esc(p.name)}" type="checkbox" value="${p.id}" ${selected.has(p.id)?'checked':''}></td>
+   <td>类型：<span class="tag sky">${p.kind}</span><br>商品 ID：${p.id}${copy(p.id)}<br>商品名称：${esc(p.name)}${copy(p.name)}<br>支付渠道：${p.pay}</td>
+   <td>订阅类型：续期<br>订阅周期：${p.cycle}</td><td>会员名称：${p.member}<br>会员类型：普通会员</td>
+   <td class="pick-discount">推介优惠：${p.intro?1:'无'}<br>促销优惠：${p.offers.length||'无'}<br>${state.appleMode==='promotion'?offerCount(p)+'<br>':''}买赠优惠：无<br>商品加购：无<br>自定义优惠：无
+   ${p.intro||p.offers.length?`<details><summary>查看详情</summary>${[p.intro,...p.offers].filter(Boolean).map(esc).join('<br>')}</details>`:''}</td>
+   <td>${price('默认价格')}${price(p.region)}</td></tr>`
+  }).join('')||'<tr><td colspan="6" class="empty">暂无符合条件的商品</td></tr>';
+  $('#pickTotal').textContent=(selected.size?'已选 '+selected.size+' 项　':'')+'共 '+rows.length+' 条';
+  $('#pickNum').textContent=page;$('#pickPrev').disabled=page===1;$('#pickNext').disabled=start+limit>=rows.length;
+  box.querySelector('.pick-scroll').scrollTop=0;
+ }
+ form.onsubmit=e=>{
+  e.preventDefault();const q=Object.fromEntries(new FormData(form));
+  rows=all.filter(p=>Object.entries(q).every(([k,v])=>{
+   v=v.trim();if(!v)return true;
+   if(k==='discount')return v==='推介优惠'?!!p.intro:v==='促销优惠'?p.offers.length>0:v==='无优惠'&&!p.intro&&!p.offers.length;
+   return ['name','id','third'].includes(k)?p[k].toLowerCase().includes(v.toLowerCase()):p[k]===v
+  }));page=1;paint()
+ };
+ body.onchange=e=>{
+  const input=e.target;if(input.type!=='checkbox')return;
+  if(input.checked)selected.add(input.value);else selected.delete(input.value);
+  $('#pickTotal').textContent=(selected.size?'已选 '+selected.size+' 项　':'')+'共 '+rows.length+' 条';
+ };
+ body.onclick=async e=>{
+  const copyButton=e.target.closest('[data-copy]');
+  if(copyButton){try{await navigator.clipboard.writeText(copyButton.dataset.copy);toast('已复制')}catch{toast('复制失败')}return}
+  if(!e.target.closest('input,button,details'))e.target.closest('tr')?.querySelector('input')?.click()
+ };
+ $('#pickPrev').onclick=()=>{page--;paint()};$('#pickNext').onclick=()=>{page++;paint()};size.onchange=()=>{page=1;paint()};
+ $('#confirmSwitch').onclick=()=>{if(!selected.size)return toast('请至少选择一个挽留商品');applyTargets([...selected])};
+ paint()
+}
+function offerCount(p){
+ const count=eligibleOffers(p).length;
+ return `<span class="tag ${count?'green':'orange'}">挽留可用 ${count} 项</span>`
+}
+function needsOffer(ids){
+ return state.appleMode==='promotion' && products.find(p=>ids.includes(p.id)&&!eligibleOffers(p).length)
+}
+function applyTargets(ids){
+ const missing=needsOffer(ids);
+ if(missing){
+   state.pendingRetentionSelection={ids,product:missing};
+   guideNoOffer();
+   return;
+ }
+ state.pendingRetentionSelection=null;
+ currentTrigger().targetIds=ids;
+ triggerConfigModal()
+}
+function returnFromOffer(fromTrigger){
+ if(fromTrigger){applyTargets(state.pendingRetentionSelection.ids);return}
+ closeModal();render();showOffers(active)
+}
+function guideNoOffer(){
+ const product=state.pendingRetentionSelection.product;
+ modal('商品暂无可用优惠',
+ `<p>挽留商品<strong>「${esc(product?.name)}」</strong>暂无已生效且适用于解约挽留的促销优惠。</p>
+ <p>可批量修改已有优惠的适用场景，或新增适用于挽留的促销优惠。</p>`,
+ `<button class="btn" data-action="batch-trigger-offers" ${promos.some(o=>belongs(o,product)&&o.status==='生效中')?'':'disabled'}>批量修改已有优惠</button><button class="btn primary" data-action="new-trigger-offer">新增促销优惠</button>`);
+ $('#back').classList.add('offer-guide');
+}
+function batchEnable(fromTrigger=false){let target=fromTrigger?state.pendingRetentionSelection.product:active;modal('批量设置促销优惠适用场景',`<div style="margin-bottom:16px"><span class="muted">所属商品　</span>${esc(target.name)}</div><div class="table-wrap"><table><thead><tr><th scope="col"><label class="promo-all"><input type="checkbox" id="promoAll">全选</label></th><th>促销优惠</th><th>促销 code</th><th>当前适用场景</th></tr></thead><tbody>${promos.filter(o=>o.status==='生效中'&&(!target||belongs(o,target))).map(o=>`<tr><td><input type="checkbox" name="promoPick" value="${o.id}"></td><td>${esc(o.name)}</td><td class="code">${esc(o.code)}</td><td>${usageTag(o.usage)}</td></tr>`).join('')}</tbody></table></div><div class="section-label">批量设置</div><div class="row"><span class="label req">适用场景</span><label class="radio"><input type="radio" name="mUsage" value="both" checked>正常购买 + 挽留</label><label class="radio"><input type="radio" name="mUsage" value="retention">仅挽留</label>${fromTrigger?'':'<label class="radio"><input type="radio" name="mUsage" value="purchase">仅正常购买</label>'}</div><div id="batchRetentionFields"><div class="row"><label class="label req">付费订阅时长</label><input class="control" id="mPaid" type="number" min="0" value="3" style="width:110px;min-width:110px">个月</div><div class="row"><span class="label req">优惠频次</span><label class="radio"><input type="radio" name="mFreq" value="once" checked>一次性</label><label class="radio"><input type="radio" name="mFreq" value="multiple">可多次享受</label></div><div class="row" id="mCooldownRow" style="display:none"><label class="label req">冷却期</label><input class="control" id="mCooldown" type="number" min="1" value="3" style="width:110px;min-width:110px">个月</div></div>`,`<button class="btn" data-action="${fromTrigger?'back-trigger-config':'close'}">取消</button><button class="btn primary" data-action="save-batch" data-return="${fromTrigger?'trigger':'list'}">保存到原促销优惠</button>`);
+ const all=$('#promoAll');
+ const rows=[...all.closest('table').querySelectorAll('input[name="promoPick"]:enabled')];
+ function syncSelection(){
+   const count=rows.filter(row=>row.checked).length;
+   all.disabled=!rows.length;
+   all.checked=count>0 && count===rows.length;
+   all.indeterminate=count>0 && count<rows.length;
+ }
+ all.addEventListener('change',()=>{
+   rows.forEach(row=>row.checked=all.checked);
+   syncSelection();
+ });
+ rows.forEach(row=>row.addEventListener('change',syncSelection));
+ syncSelection();
+}
+function promoForm(promo,fromTrigger=false){let usage=promo?(promo.usage||'purchase'):(fromTrigger?'retention':'both'),target=fromTrigger?state.pendingRetentionSelection.product:active;drawer(promo?'编辑促销优惠':'设置促销优惠',`<div class="alert">促销标识符需与苹果后台一致。同一条促销优惠可用于正常购买和解约挽留。</div>${info(target)}${section("优惠属性")}<div class="row"><label class="label req">促销名称</label><input class="control" id="aName" value="${esc(promo?.name||'')}" placeholder="请输入优惠名称"></div><div class="row"><label class="label req">促销标识符</label><input class="control" id="aCode" value="${esc(promo?.code||'')}" placeholder="唯一促销 code" ${promo?'readonly':''}><span class="hint">${promo?'已有优惠的 code 保持不变':''}</span></div><input type="hidden" id="aProduct" value="${esc(target.name)}"><div class="row"><label class="label req">生效地区</label>${regionFields('a',promo?.region)}</div>${dates('a',promo)}<div class="row"><label for="aPriority" class="label req">优惠优先级</label><input class="control" id="aPriority" type="number" required min="1" value="${promo?.priority??10}" style="width:110px;min-width:110px"><span class="hint">数值越小，优先级越高</span></div><div class="row"><span class="label req">付款方案</span>${radioGroup('aPayment',['预付','分期'],promo?.paymentPlan||'预付')}</div><div class="row"><label class="label req">促销优惠</label>${radioGroup('aMethod',['随用随付','免费试用','提前支付'],promo?.method||'随用随付')}</div><div class="row"><label class="label req" id="terms">优惠方式</label><select class="control" id="aDiscount"><option ${promo?.discount==='首期 7 折'?'selected':''}>首期 7 折</option><option ${promo?.discount==='首期 8 折'?'selected':''}>首期 8 折</option><option ${promo?.discount==='首期 6 折'?'selected':''}>首期 6 折</option><option ${promo?.discount==='前 3 期 8 折'?'selected':''}>前 3 期 8 折</option></select></div><div class="divider"></div><div class="row"><span class="label req">适用场景</span><label class="radio"><input type="radio" name="aUsage" value="both" ${usage==='both'?'checked':''}>正常购买 + 挽留</label><label class="radio"><input type="radio" name="aUsage" value="retention" ${usage==='retention'?'checked':''}>仅挽留</label>${fromTrigger?'':`<label class="radio"><input type="radio" name="aUsage" value="purchase" ${usage==='purchase'?'checked':''}>仅正常购买</label>`}</div><div id="retentionFields" style="display:${usage==='purchase'?'none':'block'}"><div class="section-label">挽留专属规则</div><div class="row"><label class="label req">付费订阅时长</label><input class="control" id="aPaid" type="number" min="0" value="${promo?.paid??3}" style="width:110px;min-width:110px">个月<span class="hint">达到门槛后尝试解约才可享受</span></div><div class="row"><span class="label req">优惠频次</span><label class="radio"><input type="radio" name="aFreq" value="once" ${promo?.frequency!=='multiple'?'checked':''}>一次性</label><label class="radio"><input type="radio" name="aFreq" value="multiple" ${promo?.frequency==='multiple'?'checked':''}>可多次享受</label></div><div class="row" id="aCooldownRow" style="display:${promo?.frequency==='multiple'?'flex':'none'}"><label class="label req">冷却期</label><input class="control" id="aCooldown" type="number" min="1" value="${promo?.cooldown??3}" style="width:110px;min-width:110px">个月</div><p class="hint">同一商品可多次触发；此处控制同一优惠能否再次享受。</p></div>`,`<button class="btn" data-action="${fromTrigger?'back-trigger-config':'close'}">取消</button><button class="btn primary" data-action="save-promo" data-promo="${promo?.id||''}" data-return="${fromTrigger?'trigger':'list'}">确定</button>`,true);setTerms(promo?.discount)}
+function setTerms(value){let trial=$('#aMethod').value==='免费试用';$('#terms').textContent=trial?'试用天数':'优惠方式';$('#aDiscount').innerHTML=(trial?['7 天','14 天','30 天']:['首期 7 折','首期 8 折','首期 6 折','前 3 期 8 折']).map(x=>`<option ${value===x?'selected':''}>${x}</option>`).join('')}
+function dates(k,o){return `<div class="row"><label class="label req">优惠期限</label><div><input class="control" type="date" id="${k}Start" value="${o?.start||(o?'2026-11-01':today())}">　至　<input class="control" type="date" id="${k}End" value="${o?.end||''}"><p class="hint">结束时间不填表示永久有效</p></div></div>`}
+function googleOfferForm(){drawer('设置挽留优惠',`<div class="alert">挽留优惠面向尝试取消订阅的用户。保存后同步至 Google 后台。</div>${info(active)}${section("优惠属性")}<div class="row"><label class="label req">优惠名称</label><input class="control" id="gName" placeholder="请输入挽留优惠名称"></div><div class="row"><label class="label req">生效地区</label>${regionFields('g')}</div>${dates('g')}<div class="row"><label class="label req">促销标识符</label><input class="control" id="gCode" placeholder="请填写谷歌后台配置的标识符"></div><div class="row"><span class="label req">付款方案</span>${radioGroup('gPayment',['预付','分期'],null||'预付')}</div><div class="row"><label class="label req">优惠方式</label>${radioGroup('gMethod',['周期性付款','提前支付'],'周期性付款')}</div><div class="row"><label class="label req">优惠期数</label><input class="control" type="number" id="gPeriods" required value="3" min="2" max="12" style="width:110px;min-width:110px">期</div><div class="row"><label class="label req">优惠资格</label><select class="control" id="gEligibility"><option>尝试取消订阅的用户-默认规则</option><option disabled>尝试取消订阅的用户-自定义规则（本期不可选）</option></select></div><div class="row"><label class="label req">付费订阅时长</label><input class="control" id="gPaid" type="number" min="0" value="2" style="width:110px;min-width:110px">个月</div><div class="row"><span class="label req">优惠频次</span><label class="radio"><input type="radio" name="gFreq" value="once" checked>一次性</label><label class="radio"><input type="radio" name="gFreq" value="many">多次</label></div><div class="row" id="gCooldownRow" style="display:none"><label class="label req">优惠冷却期</label><input class="control" id="gCooldown" type="number" min="1" value="12" style="width:110px;min-width:110px">天</div>`,`<button class="btn" data-action="close">取消</button><button class="btn primary" data-action="save-google-offer">确定</button>`,true)}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-page],[data-apple-tab],[data-google-tab],[data-action]');if(!b)return;if(b.dataset.page){if($('#materialName'))rememberCopy();active=null;state.page=b.dataset.page;render();window.scrollTo(0,0);return}if(b.dataset.appleTab){state.appleTab=b.dataset.appleTab;render();return}if(b.dataset.googleTab){state.googleTab=b.dataset.googleTab;render();return}let a=b.dataset.action;if(a==='history')return showRetentionHistory(b.dataset.id);if(a==='record')return openRecord(b.dataset.id);if(a==='close')closeModal();if(a==='add-language')modal('添加语言','<select class="control" id="newLanguage"><option>英语（EN）</option><option>日语（JA）</option><option>繁体中文（TW）</option></select>','<button class="btn" data-action="close">取消</button><button class="btn primary" data-language="">确定</button>');if(a==='save-material'){if(!$('#materialName').value.trim()||!$('#copyTitle').value.trim()||!$('#copyText').value.trim())return toast('请补齐物料名称和文案');rememberCopy();toast('挽留物料已保存')}if(a==='add-trigger')triggerPicker();if(a==='save-trigger-picks'){let selected=[...document.querySelectorAll('input[name="triggerPick"]:checked')].map(x=>x.value);if(!selected.length){toast('请至少选择一个商品');return}selected.forEach(id=>state.triggerProducts.push({productId:id,targetIds:[]}));closeModal();render();toast(`已添加 ${selected.length} 个可触发商品`)}if(a==='remove-trigger'){state.triggerProducts=state.triggerProducts.filter(t=>t.productId!==b.dataset.id);render();toast('已从可触发商品列表移除')}if(a==='product-detail'){let p=products.find(x=>x.id===b.dataset.id);modal('商品详情',`<p>商品名称：${p.name}</p><p>商品 ID：${p.id}</p><p>商品状态：${p.status}</p><p>订阅周期：${p.name.includes('年')?'包年':p.name.includes('季')?'包季':'包月'}</p>`)}if(a==='configure-trigger'){state.activeTriggerId=b.dataset.id;state.draft={...currentTrigger()};triggerConfigModal()}if(a==='remove-switch'){const t=currentTrigger();t.targetIds=t.targetIds.filter(id=>id!==b.dataset.id);triggerConfigModal();return}if(a==='pick-product')productPicker();if(a==='back-trigger-config'){if(state.pendingRetentionSelection)guideNoOffer();else triggerConfigModal()}if(a==='finish-trigger-config'){let t=currentTrigger();if(!t.targetIds?.length)return toast('请先添加挽留商品');if(needsOffer(t.targetIds))return applyTargets(t.targetIds);Object.assign(state.triggerProducts.find(x=>x.productId===t.productId),t);state.draft=null;closeModal();render();toast('该触发商品的挽留配置已完成')}if(a==='cancel-bind'){Object.assign(state,structuredClone(savedModes[state.appleMode]),{appleEnabled:savedEnabled});render();toast('已恢复上次提交的配置')}if(a==='save-bind'){if(!state.appleEnabled){saveBind();toast('解约挽留已关闭');return}if(!state.triggerProducts.length){toast('请添加可触发商品');return}let missing=state.appleMode==='copy'?null:state.triggerProducts.find(t=>!t.targetIds?.length||needsOffer(t.targetIds));if(missing){toast('请完成所有可触发商品的挽留商品配置');state.activeTriggerId=missing.productId;state.draft={...missing};triggerConfigModal();return}saveBind();toast('解约挽留配置已提交')}if(a==='new-promo')promoForm();if(a==='new-trigger-offer')promoForm(null,true);if(a==='batch-enable')batchEnable();if(a==='batch-trigger-offers')batchEnable(true);if(a==='edit-promo')promoForm(promos.find(x=>x.id===b.dataset.promo));if(a==='save-batch'){let picked=[...document.querySelectorAll('input[name="promoPick"]:checked')].map(x=>promos.find(p=>p.id===x.value)),usage=document.querySelector('input[name="mUsage"]:checked').value,paid=Number($('#mPaid').value),frequency=document.querySelector('input[name="mFreq"]:checked').value,cooldown=Number($('#mCooldown').value);if(!picked.length){toast('请选择至少一条促销优惠');return}if(usage!=='purchase'&&(!Number.isFinite(paid)||paid<0||(frequency==='multiple'&&(!Number.isInteger(cooldown)||cooldown<1)))){toast('请填写有效的挽留规则和冷却期');return}picked.forEach(o=>Object.assign(o,{usage,paid:usage==='purchase'?null:paid,frequency:usage==='purchase'?null:frequency,cooldown:usage==='purchase'||frequency==='once'?null:cooldown}));returnFromOffer(b.dataset.return==='trigger');toast(`已更新 ${picked.length} 条促销优惠的适用场景，促销 code 保持不变`)}if(a==='save-promo'){if(!$('#aStart').value||($('#aEnd').value&&$('#aEnd').value<$('#aStart').value))return toast('请检查促销优惠期限');let name=$('#aName').value.trim(),code=$('#aCode').value.trim(),usage=document.querySelector('input[name="aUsage"]:checked').value,paid=Number($('#aPaid').value),priority=Number($('#aPriority').value),frequency=document.querySelector('input[name="aFreq"]:checked').value,cooldown=Number($('#aCooldown').value),old=promos.find(x=>x.id===b.dataset.promo);if(!Number.isInteger(priority)||priority<1){toast('优惠优先级请填写正整数');$('#aPriority').focus();return}if(!name||!code||promos.some(x=>x.code===code&&x!==old)){toast('请填写优惠名称和唯一的促销 code');return}if(usage!=='purchase'&&(!Number.isFinite(paid)||paid<0||(frequency==='multiple'&&(!Number.isInteger(cooldown)||cooldown<1)))){toast('请填写有效的挽留规则和冷却期');return}let data={name,code,start:$('#aStart').value,end:$('#aEnd').value,paymentPlan:$('#aPayment').value,method:$('#aMethod').value,productId:b.dataset.return==='trigger'?state.pendingRetentionSelection.product.id:active.id,product:$('#aProduct').value,region:$('#aRegion').value,discount:$('#aDiscount').value,usage,paid:usage==='purchase'?null:paid,frequency:usage==='purchase'?null:frequency,cooldown:usage==='purchase'||frequency==='once'?null:cooldown,priority};data.status=data.start>today()?'未开始':data.end&&data.end<today()?'已结束':'生效中';if(b.dataset.return==='trigger'&&data.status!=='生效中')return toast('请选择当前生效的优惠期限');if(old)Object.assign(old,data);else promos.push({id:'PROMO-A-'+(301+promos.length),status:'生效中',...data});returnFromOffer(b.dataset.return==='trigger');toast(old?'促销优惠已更新':'促销优惠已创建')}if(a==='new-google-offer')googleOfferForm();if(a==='save-google-offer'){if(!$('#gStart').value||!$('#gCode').value.trim()||!$('#gPeriods').checkValidity()||($('#gEnd').value&&$('#gEnd').value<$('#gStart').value))return toast('请检查优惠期限、促销标识符和优惠期数');let name=$('#gName').value.trim(),paid=Number($('#gPaid').value),freq=document.querySelector('input[name="gFreq"]:checked').value,cool=Number($('#gCooldown')?.value);if(!name||!Number.isFinite(paid)||paid<0||(freq==='many'&&(!cool||cool<1))){toast('请填写优惠名称、订阅时长和有效冷却期');return}let id='RET-G-'+(201+state.googleOffers.length);state.googleOffers.push({id,name,product:active.name,productId:active.id,code:$('#gCode').value,region:$('#gRegion').value,start:$('#gStart').value,end:$('#gEnd').value,periods:$('#gPeriods').value,paymentPlan:$('#gPayment').value,method:$('#gMethod').value,status:'已同步',paid,frequency:freq==='once'?'一次性':`多次，冷却 ${cool} 天`,eligibility:$('#gEligibility').value});closeModal();render();showOffers(active);toast(`挽留优惠 ${id} 已创建并同步 Google`)}if(a==='evaluate'){if(!$('#ruleOffer').value)return toast('暂无适用于挽留的优惠');let offer=promos.find(o=>o.id===$('#ruleOffer').value),used=$('input[name="used"]:checked').value,coolPassed=$('input[name="coolPassed"]:checked').value,normal=$('input[name="normal"]:checked').value,cheaper=$('input[name="cheaper"]:checked').value;let result=normal==='no'?'商品或促销优惠状态异常，本次不下发该优惠，继续判断下一模式。':cheaper==='no'?'优惠后的下期代扣金额未降低，建议不下发，继续判断下一模式。':used==='yes'&&offer.frequency==='once'?'该优惠配置为一次性，用户已享受过，不能再次下发；仍可判断其他优惠或挽留模式。':used==='yes'&&offer.frequency==='multiple'&&coolPassed==='no'?'该优惠允许多次享受，但冷却期尚未结束，本次不下发；仍可判断其他优惠或挽留模式。':'该优惠满足演示的频次、冷却期、状态和价格条件；还需判断付费订阅时长。';$('#ruleResult').innerHTML=`<div class="alert ${result.startsWith('该优惠满足')?'success':'warning'}">${result}</div>`}});
+
+document.addEventListener('change',e=>{if(e.target.id==='aMethod'){setTerms()}if(e.target.name==='materialType')state.materialType=e.target.value;if(e.target.name==='appleMode'){changeMode(e.target.value)}if(e.target.id==='appleEnabled'){state.appleEnabled=e.target.checked;render()}if(e.target.id==='targetMaterial')currentTrigger().material=e.target.value;if(e.target.id==='defaultMaterial')state.defaultMaterial=e.target.value;if(e.target.name==='aUsage')$('#retentionFields').style.display=e.target.value==='purchase'?'none':'block';if(e.target.name==='mUsage')$('#batchRetentionFields').style.display=e.target.value==='purchase'?'none':'block';if(e.target.name==='aFreq')$('#aCooldownRow').style.display=e.target.value==='multiple'?'flex':'none';if(e.target.name==='mFreq')$('#mCooldownRow').style.display=e.target.value==='multiple'?'flex':'none';if(e.target.name==='gFreq')$('#gCooldownRow').style.display=e.target.value==='many'?'flex':'none'});
+
+(()=>{
+    const products = [
+      { id: '7522858918813650875', name: '测试推介优惠1', channel: 'IAB 支付（苹果）', thirdId: 'com.meitu.paydemo.sub.tj1', created: '2026-11-02 11:15:34', updated: '2026-11-02 11:15:38', listed: '2026-11-02 11:15:38', creator: '黄雅妮', editor: '黄雅妮', thirdStatus: 'effective' },
+      { id: '7522858223129349956', name: '包月-无优惠', channel: 'IAB 支付（苹果）', thirdId: 'com.meitu.paydemo.sub.month', created: '2026-11-02 11:12:48', updated: '2026-11-02 11:12:52', listed: '2026-11-02 11:12:52', creator: '蓝丽萍', editor: '蓝丽萍', thirdStatus: 'syncFailed' },
+      { id: '7522857116612023001', name: '连续包年', channel: 'IAB 支付（苹果）', thirdId: 'com.meitu.paydemo.sub.year', created: '2026-11-02 10:46:13', updated: '2026-11-02 10:46:13', listed: '2026-11-02 10:46:13', creator: '黄雅妮', editor: '黄雅妮', thirdStatus: 'pendingReview' },
+      { id: '7522856100903031002', name: '季度会员', channel: 'IAB 支付（苹果）', thirdId: 'com.meitu.paydemo.sub.quarter', created: '2026-11-02 10:25:06', updated: '2026-11-02 10:28:30', listed: '2026-11-02 10:28:30', creator: '庄秀', editor: '庄秀', thirdStatus: 'syncing', reviewInfo: '' },
+      { id: '7522855100903031003', name: '高级会员月卡', channel: 'IAB 支付（苹果）', thirdId: 'com.meitu.paydemo.sub.pro', created: '2026-11-02 09:42:18', updated: '2026-11-02 09:43:00', listed: '2026-11-02 09:43:00', creator: '蓝丽萍', editor: '蓝丽萍', thirdStatus: 'reviewing' },
+      { id: '7522854100903031004', name: '家庭会员', channel: 'IAB 支付（苹果）', thirdId: 'com.meitu.paydemo.sub.family', created: '2026-11-01 18:18:25', updated: '2026-11-02 08:02:15', listed: '2026-11-02 08:02:15', creator: '庄秀', editor: '庄秀', thirdStatus: 'rejected' }
+    ];
+
+    const catalog = products;
+    const seed=catalog.slice();
+    catalog.splice(0,catalog.length,...catalogRows.map((p,i)=>({...seed[i],...p,thirdStatus:'effective'})));
+    let filters={};
+    const filterForm=document.getElementById('filters');
+    filterForm.onsubmit=e=>{e.preventDefault();filters=Object.fromEntries(new FormData(filterForm));render()};
+    filterForm.onreset=()=>{filters={};render()};
+    refreshCatalog=render;
+    const statusMap = {
+      syncing: ['同步中', 'blue'], syncFailed: ['同步失败', 'red'],
+      pendingReview: ['待提交审核', 'orange'], reviewing: ['审核中', 'blue'],
+      rejected: ['审核被拒', 'red'], effective: ['已生效', 'green'],
+      effectiveSyncing: ['已生效 · 同步中', 'blue'], effectiveSyncFailed: ['已生效 · 同步失败', 'red']
+    };
+    const tbody = document.getElementById('rows');
+    const dialog = document.getElementById('dialog');
+    const toast = document.getElementById('ref-toast');
+    let onConfirm = null;
+    let toastTimer;
+    let compact = false;
+    function el(tag, className, value) { const node = document.createElement(tag); if (className) node.className = className; if (value != null) node.textContent = value; return node; }
+    function say(message) { toast.textContent = message; toast.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.hidden = true, 2500); }
+    function openDialog(title, content, confirmLabel, callback, cancelLabel = '取消') {
+      document.getElementById('dialog-title').textContent = title;
+      const body = document.getElementById('dialog-content'); body.replaceChildren();
+      if (typeof content === 'string') body.append(el('p', '', content)); else body.append(content);
+      document.getElementById('dialog-cancel').textContent = cancelLabel;
+      document.getElementById('dialog-confirm').textContent = confirmLabel;
+      onConfirm = callback; dialog.showModal();
+    }
+    function copyButton(value) {
+      const button = el('button', 'copy'); button.type = 'button'; button.title = '复制'; button.setAttribute('aria-label', '复制' + value);
+      button.innerHTML = '<svg viewBox="0 0 20 22"><path d="M6 5h10v15H6zM3 16H2V2h11v2"/></svg>';
+      button.addEventListener('click', async () => { try { await navigator.clipboard.writeText(value); say('已复制'); } catch (_) { say('复制失败，请检查浏览器权限'); } });
+      return button;
+    }
+    function badge(state) { const [label, color] = statusMap[state]; return el('span', 'badge ' + color, label); }
+    function planSnapshot(row) {
+      if (!row.snapshot) row.snapshot = { name: row.name, productId: row.id, thirdId: row.thirdId, channel: row.channel, reviewInfo: row.reviewInfo || '', updated: row.updated, editor: row.editor };
+      return row.snapshot;
+    }
+    function showPlanSnapshot(row) {
+      const snapshot = planSnapshot(row);
+      const details = el('dl', 'snapshot');
+      const fields = [
+        ['商品名称', snapshot.name], ['商品 ID', snapshot.productId], ['三方 ID', snapshot.thirdId || '同步后生成'],
+        ['支付渠道', snapshot.channel], ['审核信息', snapshot.reviewInfo || '未填写'],
+        ['更新时间', snapshot.updated], ['更新人', snapshot.editor]
+      ];
+      fields.forEach(([label, value]) => details.append(el('dt', '', label), el('dd', '', value)));
+      openDialog('最新编辑计划快照', details, '关闭', () => dialog.close());
+    }
+    function tip(message, row) {
+      const button = el('button', 'info', 'ⓘ'); button.type = 'button'; button.dataset.tip = message; button.setAttribute('aria-label', message);
+      button.addEventListener('click', () => openDialog('状态说明', message, '知道了', () => dialog.close())); return button;
+    }
+    function statusLine(state, row) {
+      const line = el('div', 'status-line');
+      line.append(badge(state));
+      if (state === 'syncFailed' || state === 'effectiveSyncFailed') {
+        const retry = el('button', 'status-action', '重试'); retry.type = 'button';
+        retry.addEventListener('click', () => { row.thirdStatus = state === 'syncFailed' ? 'syncing' : 'effectiveSyncing'; render(); say('重新同步已发起'); }); line.append(retry);
+      } else if (state === 'pendingReview') {
+        const submit = el('button', 'status-action', '去提审'); submit.type = 'button';
+        submit.addEventListener('click', () => { location.href = './审核工单管理.html?' + new URLSearchParams({ select: '1', type: 'product', entityId: row.id, name: row.name }); }); line.append(submit);
+      } else if (state === 'rejected') {
+        line.append(tip('请前往苹果后台查看具体拒审原因', row));
+        const edit = el('button', 'status-action', '编辑'); edit.type = 'button'; edit.addEventListener('click', () => editProduct(row)); line.append(edit);
+      }
+      return line;
+    }
+    function editProduct(row) {
+      if (row.channel.includes('苹果') && row.thirdId) {
+        const notice = el('div');
+        const message = el('p', '', '应用已开启苹果后台自动同步，编辑前将按苹果后台商品内容（三方商品 ID：' + row.thirdId + '）覆盖当前历史商品，覆盖后可继续编辑。');
+        const scope = el('p', '', '请确认是否执行覆盖？');
+        notice.append(message, scope);
+        openDialog('商品覆盖确认', notice, '确认覆盖', () => {
+          dialog.close();
+          openEditProduct(row);
+        }, '取消编辑');
+        return;
+      }
+      openEditProduct(row);
+    }
+    function openEditProduct(row) {
+      const form = el('div'); const label = el('label', '', '商品名称'); const input = el('input'); input.value = row.name; input.setAttribute('aria-label', '商品名称');
+      form.append(label, input);
+      let reviewInput;
+      if (row.thirdStatus === 'rejected') {
+        form.append(el('label', '', '审核信息'));
+        reviewInput = el('input'); reviewInput.value = row.reviewInfo || ''; reviewInput.placeholder = '请输入审核信息'; reviewInput.setAttribute('aria-label', '审核信息'); form.append(reviewInput);
+      }
+      openDialog('编辑商品', form, '保存', () => {
+        if (!input.value.trim()) return say('请输入商品名称');
+        renameOffers(row,input.value.trim());row.name = input.value.trim();
+        if (reviewInput) { row.reviewInfo = reviewInput.value.trim(); if (row.reviewInfo) row.thirdStatus = 'pendingReview'; }
+        row.updated = new Date().toLocaleString('sv-SE').replace('T', ' ');
+        row.snapshot = { name: row.name, productId: row.id, thirdId: row.thirdId, channel: row.channel, reviewInfo: row.reviewInfo || '', updated: row.updated, editor: row.editor };
+        dialog.close(); render(); say('保存成功');
+      });
+    }
+    function rowButton(label, handler) { const button = el('button', 'row-action', label); button.type = 'button'; button.addEventListener('click', handler); return button; }
+    const priceRegions = [
+      { name: '中国大陆', code: 'CNY', symbol: '¥', original: '15.00', actual: '12.00' }, { name: '中国台湾', code: 'TWD', symbol: 'NT$', original: '70.00', actual: '56.00' },
+      { name: '中国香港', code: 'HKD', symbol: 'HK$', original: '18.00', actual: '14.00' }, { name: '中国澳门', code: 'USD', symbol: '$', original: '2.17', actual: '1.74' },
+      { name: '美国', code: 'USD', symbol: '$', original: '2.99', actual: '1.99' }, { name: '日本', code: 'JPY', symbol: '¥', original: '300.00', actual: '200.00' },
+      { name: '德国', code: 'EUR', symbol: '€', original: '2.99', actual: '1.99' }
+    ];
+    const drawer = document.getElementById('plan-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const priceTemplateKey = 'product-price-templates-demo';
+    let planProduct = null;
+    let planDraft = null;
+    let editingIndex = -1;
+    let previousFocus = null;
+    function plansKey(row) { return 'future-price-plans-demo-' + row.id; }
+    function getPlans(row) {
+      try {
+        const saved = localStorage.getItem(plansKey(row));
+        if (saved !== null) { const value = JSON.parse(saved); return Array.isArray(value) ? value : []; }
+        const plans = ['syncing', 'syncFailed', 'syncSuccess'].map((thirdStatus, index) => {
+          const date = new Date(); date.setDate(1); date.setMonth(date.getMonth() + index + 1);
+          return { ...newPlan(), date: `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-01`, thirdStatus };
+        });
+        localStorage.setItem(plansKey(row), JSON.stringify(plans));
+        return plans;
+      } catch (_) { return []; }
+    }
+    function currentPrices() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('product-prices-demo'));
+        return saved?.currentPlan || null;
+      } catch (_) { return null; }
+    }
+    function priceTemplates() { try { return JSON.parse(localStorage.getItem(priceTemplateKey)) || {}; } catch (_) { return {}; } }
+    function newPlan() {
+      const current = currentPrices();
+      const regions = priceRegions.map(region => {
+        const saved = current?.regions?.find(item => item.name === region.name);
+        return { name: region.name, code: region.code, symbol: region.symbol, original: saved?.original || region.original, actual: saved?.actual || region.actual, currentActual: saved?.actual || region.actual };
+      });
+      return { date: '', scope: 'new', regions };
+    }
+    function closePlanDrawer() { drawer.hidden = true; backdrop.hidden = true; planProduct = null; planDraft = null; document.body.style.overflow = ''; previousFocus?.focus(); }
+    function showPlanList() {
+      planDraft = null;
+      document.getElementById('drawer-title').textContent = '未来价格计划';
+      document.getElementById('drawer-back').hidden = true;
+      document.getElementById('plan-list-view').hidden = false;
+      document.getElementById('plan-form-view').hidden = true;
+      document.getElementById('plan-foot').hidden = true;
+      const root = document.getElementById('plan-list'); root.replaceChildren();
+      const plans = getPlans(planProduct);
+      if (!plans.length) { root.append(el('div', 'drawer-empty', '暂无未来价格计划')); return; }
+      const wrap = el('div', 'table-wrap'); const table = el('table');
+      table.innerHTML = '<thead><tr><th>生效日期</th><th>地区数量</th><th>生效范围</th><th>三方状态</th><th>操作</th></tr></thead><tbody></tbody>';
+      const body = table.querySelector('tbody');
+      plans.forEach((plan, index) => {
+        const tr = el('tr');
+        tr.append(el('td', '', plan.date), el('td', '', plan.regions.length + ' 个地区'), el('td', '', '仅对新订阅用户生效'));
+        const status = el('td'); const statusLine = el('div', 'status-line');
+        const planStatus = { syncing: ['同步中', 'blue'], syncFailed: ['同步失败', 'red'], syncSuccess: ['同步成功', 'green'] }[plan.thirdStatus || 'syncSuccess'];
+        statusLine.append(el('span', 'badge ' + planStatus[1], planStatus[0]));
+        if (plan.thirdStatus === 'syncFailed') {
+          const retry = el('button', 'status-action', '重试'); retry.type = 'button';
+          retry.addEventListener('click', () => { const next = getPlans(planProduct); next[index].thirdStatus = 'syncing'; localStorage.setItem(plansKey(planProduct), JSON.stringify(next)); showPlanList(); say('重新同步已发起'); });
+          statusLine.append(retry);
+        }
+        status.append(statusLine); tr.append(status);
+        const action = el('td'); const links = el('div', 'plan-links');
+        links.append(rowButton('查看详情', () => showPlanForm(index, true)), rowButton('编辑', () => showPlanForm(index, false)));
+        const remove = rowButton('删除', () => openDialog('删除未来价格计划', '确定删除 ' + plan.date + ' 生效的价格计划吗？', '删除', () => { const next = getPlans(planProduct); next.splice(index, 1); localStorage.setItem(plansKey(planProduct), JSON.stringify(next)); dialog.close(); showPlanList(); say('已删除价格计划'); }));
+        remove.classList.add('danger'); links.append(remove); action.append(links); tr.append(action); body.append(tr);
+      });
+      wrap.append(table); root.append(wrap);
+    }
+    function openPlanDrawer(row) {
+      previousFocus = document.activeElement; planProduct = row;
+      drawer.hidden = false; backdrop.hidden = false; document.body.style.overflow = 'hidden'; showPlanList(); document.getElementById('plan-add').focus();
+    }
+    function showPlanForm(index, readOnly) {
+      const plans = getPlans(planProduct); editingIndex = index;
+      planDraft = index < 0 ? newPlan() : structuredClone(plans[index]);
+      document.getElementById('drawer-title').textContent = readOnly ? '未来价格计划详情' : index < 0 ? '添加未来价格计划' : '编辑未来价格计划';
+      document.getElementById('drawer-back').hidden = false;
+      document.getElementById('plan-list-view').hidden = true;
+      document.getElementById('plan-form-view').hidden = false;
+      document.getElementById('plan-foot').hidden = readOnly;
+      const form = document.getElementById('plan-form-view');
+      form.innerHTML = '<section class="plan-section"><h3>生效设置</h3><div class="plan-fields"><div class="plan-field"><label for="plan-date">价格开始生效日期 <span style="color:#d4380d">*</span></label><input id="plan-date" type="date"></div><div class="plan-scope-field" role="group" aria-label="价格生效范围"><span class="plan-scope-title"><span style="color:#d4380d">*</span> 价格生效范围：</span><div class="plan-scope-options"><label><input type="radio" name="plan-scope" value="new" checked disabled>仅对新订阅用户生效</label><label><input type="radio" name="plan-scope" value="all" disabled>对新老订阅用户都生效</label></div></div></div></section><section class="plan-section"><h3>商品价格</h3><div class="plan-template-row"><label for="plan-template">选择价格模板：</label><select id="plan-template"><option value="">选择一个价格模板</option></select><button class="drawer-secondary" id="plan-template-save" type="button">保存商品价格模板</button></div><div class="plan-price-table"><table><thead><tr><th>地区</th><th>货币代码</th><th>货币符号</th><th>商品原价</th><th>实际价格</th><th>当前实际价格</th><th>操作</th></tr></thead><tbody id="plan-regions"></tbody></table></div></section>';
+      const date = form.querySelector('#plan-date'); date.value = planDraft.date || ''; date.disabled = readOnly;
+      const body = form.querySelector('#plan-regions');
+      planDraft.regions.forEach((item, rowIndex) => {
+        const tr = el('tr'); tr.append(el('td', '', item.name), el('td', '', item.code), el('td', '', item.symbol));
+        for (const field of ['original', 'actual']) { const td = el('td'); const input = el('input'); input.type = 'number'; input.min = '0.01'; input.step = '0.01'; input.value = item[field] || ''; input.disabled = readOnly; input.dataset.row = rowIndex; input.dataset.field = field; input.setAttribute('aria-label', item.name + (field === 'original' ? '商品原价' : '实际价格')); td.append(input); tr.append(td); }
+        tr.append(el('td', '', item.currentActual || priceRegions[rowIndex]?.actual || '未设置'));
+        const operation = el('td');
+        if (!readOnly) {
+          const convert = el('button', 'plan-convert', '按全球汇率转化'); convert.type = 'button';
+          convert.title = item.name === '中国大陆' ? '中国大陆为汇率基准，转化后价格保持不变' : '按示例汇率将中国大陆价格换算为当前地区价格';
+          convert.addEventListener('click', () => {
+            const base = [...body.querySelectorAll('tr')].find(row => row.firstElementChild.textContent === '中国大陆');
+            const baseOriginal = base.querySelector('input[data-field="original"]').value.trim();
+            const baseActual = base.querySelector('input[data-field="actual"]').value.trim();
+            if (!validPrice(baseActual) || (baseOriginal && !validPrice(baseOriginal))) return say('请先填写有效的中国大陆价格');
+            const rate = { CNY: 1, TWD: 4.5, HKD: 1.1, USD: 0.14, JPY: 21, EUR: 0.13 }[item.code];
+            tr.querySelector('input[data-field="original"]').value = baseOriginal ? (Number(baseOriginal) * rate).toFixed(2) : '';
+            tr.querySelector('input[data-field="actual"]').value = (Number(baseActual) * rate).toFixed(2);
+            say(item.name === '中国大陆' ? '中国大陆为汇率基准，价格保持不变' : '已按示例汇率转化，请确认地区价格');
+          });
+          operation.append(convert);
+        }
+        tr.append(operation); body.append(tr);
+      });
+      const templateRow = form.querySelector('.plan-template-row'); templateRow.hidden = readOnly;
+      if (!readOnly) {
+        const select = form.querySelector('#plan-template');
+        Object.keys(priceTemplates()).forEach(name => select.add(new Option(name, name)));
+        select.addEventListener('change', () => {
+          const template = priceTemplates()[select.value];
+          if (!template || !Array.isArray(template.regions)) return;
+          template.regions.forEach(item => {
+            const index = planDraft.regions.findIndex(region => region.name === item.name);
+            if (index < 0) return;
+            const row = body.children[index];
+            row.querySelector('input[data-field="original"]').value = item.original || '';
+            row.querySelector('input[data-field="actual"]').value = item.actual || '';
+          });
+          say('已应用价格模板');
+        });
+        form.querySelector('#plan-template-save').addEventListener('click', () => {
+          const rows = collectPlanRegions(form);
+          if (rows.some(item => (item.original && !validPrice(item.original)) || !validPrice(item.actual))) return say('请先填写有效的地区价格');
+          const content = el('div'); const label = el('label', '', '模板名称'); const input = el('input'); input.placeholder = '请输入模板名称'; input.setAttribute('aria-label', '模板名称'); content.append(label, input);
+          openDialog('保存商品价格模板', content, '保存', () => {
+            const name = input.value.trim(); if (!name) return say('请输入模板名称');
+            const templates = priceTemplates();
+            templates[name] = { defaults: structuredClone(currentPrices()?.defaults || {}), regions: rows.map(item => ({ name: item.name, original: item.original, actual: item.actual })) };
+            localStorage.setItem(priceTemplateKey, JSON.stringify(templates));
+            if (![...select.options].some(option => option.value === name)) select.add(new Option(name, name));
+            select.value = name; dialog.close(); say('模板已保存');
+          });
+          input.focus();
+        });
+      }
+      form.closest('.drawer-body').scrollTop = 0; date.focus();
+    }
+    function validPrice(value) { return /^\d+(\.\d{1,2})?$/.test(value) && Number(value) > 0; }
+    function collectPlanRegions(form) {
+      return planDraft.regions.map((item, index) => {
+        const row = form.querySelector('#plan-regions').children[index];
+        return { ...item, original: row.querySelector('input[data-field="original"]').value.trim(), actual: row.querySelector('input[data-field="actual"]').value.trim() };
+      });
+    }
+    function savePlan() {
+      const form = document.getElementById('plan-form-view'); const date = form.querySelector('#plan-date').value;
+      const plans = getPlans(planProduct);
+      if (!date) { say('请选择价格开始生效日期'); form.querySelector('#plan-date').focus(); return; }
+      if (plans.some((item, index) => index !== editingIndex && item.date === date)) { say('同一日期只允许有一条价格计划'); form.querySelector('#plan-date').focus(); return; }
+      const rows = collectPlanRegions(form);
+      if (rows.some(item => (item.original && !validPrice(item.original)) || !validPrice(item.actual))) { say('请为每个地区填写有效的实际价格，并检查商品原价'); return; }
+      planDraft.date = date; planDraft.scope = 'new'; planDraft.regions = rows;
+      planDraft.thirdStatus = 'syncing';
+      delete planDraft.defaultRegion; delete planDraft.baseCurrency; delete planDraft.original; delete planDraft.actual;
+      if (editingIndex < 0) plans.push(planDraft); else plans[editingIndex] = planDraft;
+      localStorage.setItem(plansKey(planProduct), JSON.stringify(plans)); showPlanList(); say('价格计划已保存');
+    }
+    function render() {
+      tbody.replaceChildren();
+      const field = document.getElementById('sort-field').value;
+      const sign = document.getElementById('sort-order').value === 'desc' ? -1 : 1;
+      const sorted = products.filter(p=>Object.entries(filters).every(([k,v])=>!v||String(k==='status'?(p.isListed===false?'已下架':'已上架'):k==='platform'?p.channel:p[k]).toLowerCase().includes(v.trim().toLowerCase()))).sort((a, b) => sign * String(a[field]).localeCompare(String(b[field]), 'zh-CN'));
+      sorted.forEach(row => {
+        const tr = el('tr');
+        const product = el('td', 'product'); product.append(el('span', 'product-icon', '▣'));
+        const id = el('p'); id.append(document.createTextNode('商品 ID：' + row.id + ' '), copyButton(row.id)); product.append(id);
+        const name = el('p'); name.append(document.createTextNode('商品名称：' + row.name + ' '), copyButton(row.name)); product.append(name);
+        if (row.thirdId) { const third = el('p'); third.append(document.createTextNode('三方 ID：' + row.thirdId + ' '), copyButton(row.thirdId)); product.append(third); }
+        product.append(el('p', '', '支付渠道：' + row.channel)); tr.append(product);
+        const g=row.channel.includes('Google');
+        const platform=el('td'); platform.innerHTML=g?'<b style="color:#4285f4">G</b> Google':' 苹果';tr.append(platform);
+        const info=el('td'); for(const [label,n] of offerCounts(row)) if(n)info.append(el('p','',label+' '+n+' 项'));if(!info.children.length)info.textContent='—';tr.append(info);
+        const listed = el('td'); listed.append(el('span', row.isListed === false ? 'badge red' : 'badge green', row.isListed === false ? '已下架' : '已上架')); tr.append(listed);
+        const statuses = el('td');
+        if (row.channel.includes('苹果')) statuses.append(statusLine(row.thirdStatus, row));
+        else statuses.textContent = '--';
+        tr.append(statuses);
+        const times = el('td', 'times');
+        const created = el('p'); created.append(document.createTextNode('创建时间：' + row.created + ' '), el('span', 'user', row.creator));
+        const updated = el('p'); updated.append(document.createTextNode('更新时间：' + row.updated + ' '), el('span', 'user updated', row.editor));
+        times.append(created, updated, el('p', '', '上架时间：' + row.listed)); tr.append(times);
+        const actions = el('td'); const list = el('div', 'row-actions');
+        list.append(rowButton('查看详情', () => openDialog('商品详情', ['商品 ID：' + row.id, '商品名称：' + row.name, '支付渠道：' + row.channel, '三方状态：' + (row.thirdStatus ? statusMap[row.thirdStatus][0] : '--')].map(text => el('p', '', text)).reduce((fragment, p) => { fragment.append(p); return fragment; }, document.createDocumentFragment()), '关闭', () => dialog.close())), rowButton('编辑商品', () => editProduct(row)),  rowButton('复制商品', () => { const clone = { ...row, id: String(Date.now()), name: row.name + ' - 副本', thirdId: '', created: new Date().toLocaleString('sv-SE'), updated: new Date().toLocaleString('sv-SE'), listed: '', thirdStatus: row.channel.includes('苹果') ? 'syncing' : null, snapshot: null }; products.unshift(clone); render(); say('已复制商品'); }), rowButton('一键同步', () => { if (!row.thirdStatus) return say('当前支付渠道无需同步'); row.thirdStatus = row.thirdStatus.startsWith('effective') ? 'effectiveSyncing' : 'syncing'; render(); say('同步已发起'); }));
+        const moreWrap = el('div', 'more-wrap'); const more = rowButton('更多 ﹀', () => { menu.hidden = !menu.hidden; }); const menu = el('div', 'more-menu'); menu.hidden = true;
+        menu.append(rowButton(row.isListed === false ? '上架商品' : '下架商品', () => { menu.hidden = true; const next = row.isListed === false; openDialog(next ? '上架商品' : '下架商品', '确定' + (next ? '上架' : '下架') + '“' + row.name + '”吗？', '确定', () => { row.isListed = next; dialog.close(); render(); say(next ? '已上架' : '已下架'); }); })); moreWrap.append(more, menu); list.append(moreWrap); actions.append(list); list.insertBefore(rowButton(googleRow(row) ? '挽留优惠' : '设置促销',()=>showOffers(row)),list.children[1]);
+        tr.append(actions);
+        tbody.append(tr);
+      });
+      document.getElementById('count').textContent = '共 ' + sorted.length + ' 条';
+      tbody.querySelectorAll('td').forEach(td => td.style.height = compact ? '175px' : '210px');
+    }
+    document.getElementById('sort-field').addEventListener('change', render);
+    document.getElementById('sort-order').addEventListener('change', render);
+    document.getElementById('add').addEventListener('click', () => { const form = el('div'); const label = el('label', '', '商品名称'); const input = el('input'); input.placeholder = '请输入商品名称'; form.append(label, input); openDialog('添加商品', form, '确定', () => { if (!input.value.trim()) return say('请输入商品名称'); const now = new Date().toLocaleString('sv-SE'); products.unshift({ id: String(Date.now()), name: input.value.trim(), channel: 'IAB 支付（苹果）', thirdId: '', created: now, updated: now, listed: now, creator: '当前用户', editor: '当前用户', thirdStatus: 'syncing' }); dialog.close(); render(); say('添加成功'); }); });
+    document.getElementById('refresh').addEventListener('click', () => { render(); say('已刷新'); });
+    document.getElementById('density').addEventListener('click', () => { compact = !compact; render(); say(compact ? '已切换为紧凑行高' : '已切换为标准行高'); });
+    document.getElementById('settings').addEventListener('click', () => say('当前显示全部列'));
+    document.getElementById('fullscreen').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.querySelector('html').requestFullscreen(); });
+    document.getElementById('dialog-cancel').addEventListener('click', () => dialog.close());
+    document.getElementById('dialog-confirm').addEventListener('click', () => { if (onConfirm) onConfirm(); });
+    document.getElementById('drawer-close').addEventListener('click', closePlanDrawer);
+    document.getElementById('drawer-backdrop').addEventListener('click', closePlanDrawer);
+    document.getElementById('drawer-back').addEventListener('click', showPlanList);
+    document.getElementById('plan-add').addEventListener('click', () => showPlanForm(-1, false));
+    document.getElementById('plan-cancel').addEventListener('click', showPlanList);
+    document.getElementById('plan-save').addEventListener('click', savePlan);
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !drawer.hidden && !dialog.open) { event.preventDefault(); closePlanDrawer(); } });
+    render();
+  })();
+render();
+</script></body></html>
