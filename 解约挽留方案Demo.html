@@ -202,10 +202,68 @@ body:has(#modal:not(:empty)){overflow:hidden}
 #trigger-layer + #back{z-index:24;background:rgba(0,0,0,.33)}
 .promo-all{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
 #promoAll,input[name="promoPick"]{width:15px;height:15px;margin:0;vertical-align:middle;accent-color:#7752fa;cursor:pointer}
-.mode-note{margin:-12px 0 20px 200px;color:#737383;font-size:13px;line-height:1.75}
-.mode-note strong{margin:0 4px;color:#51446f;font-weight:500}
-@media(max-width:760px){.mode-note{margin-left:0}}
-.switch-picker .dialog{width:min(1440px,97vw);height:min(90vh,820px);max-height:94vh;border-radius:9px}
+#bindContent .mode-note{background:#f6f4ff;color:#51446f;padding:12px 16px;line-height:1.7;border-radius:6px}
+#bindContent tr.invalid td{background:#fff9f8}
+.tag.missing-target{color:#c22b27;background:#fff0ee}
+.trigger-status .bind-error{margin-top:5px}
+.bind-error{color:#b62722;font-size:13px}
+#bindContent .material-row{align-items:flex-start;gap:8px}
+.material-row .label{line-height:34px}
+.material-field{position:relative;width:min(570px,100%)}
+.material-field:after{content:"";position:absolute;right:15px;top:12px;width:7px;height:7px;border:solid #bfbfbf;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.material-field .clear-material{position:absolute;right:29px;top:5px;display:grid;place-items:center;width:24px;height:24px;border:0;padding:0;background:transparent;color:#999;cursor:pointer}
+.clear-material svg{width:16px;height:16px}
+.material-field .clear-material:hover,.material-field .clear-material:focus-visible{color:var(--purple)}
+#defaultMaterial{appearance:none;padding-right:58px;scroll-margin-top:160px}
+#defaultMaterial[aria-invalid=true]{border-color:#ff4d4f;outline:none}
+#materialError{color:#ff4d4f;margin-top:3px;line-height:20px}
+.material-row .btn{min-height:34px}
+.mode-context{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px}
+.mode-context .btn{margin-left:auto;min-width:84px}
+.mode-context .switch:focus-within{outline:2px solid var(--purple);outline-offset:3px;border-radius:16px}
+#bindContent .switch input:disabled+span{cursor:not-allowed}
+#trigger-layer :is(select,button):disabled,#bindContent select:disabled,#bindContent button:disabled,.submitbar button:disabled{color:#9999a3;cursor:not-allowed;opacity:1}
+#trigger-layer :is(select,button):disabled,#trigger-layer :is(select,.primary):disabled,#bindContent select:disabled,#bindContent .primary:disabled,.submitbar button:disabled{background:#f5f5f6;border-color:#e0e0e4;box-shadow:none}
+#bindContent .clear-material:disabled{color:#c5c5cb}
+.mode-tabs{display:flex;gap:clamp(12px,3vw,44px);border-bottom:1px solid #e7e7ed;margin:12px 0 24px;overflow:auto}
+.mode-tabs button{display:flex;align-items:center;gap:8px;white-space:nowrap;background:none;padding:14px 2px;border:0;border-bottom:3px solid transparent;color:#555}
+.mode-tabs span{background:#f1f2f5;border-radius:12px;font-size:12px;padding:2px 8px}
+.mode-tabs button[aria-pressed=true]{color:var(--purple);border-color:currentColor;font-weight:600}
+.mode-tabs button[aria-pressed=true] span{background:#eee9ff}
+#bindContent .row{flex-wrap:wrap}
+#bindContent #defaultMaterial{width:100%;min-width:0}
+#bindContent .label{width:auto}
+#bindContent .trigger-toolbar{border-top:1px solid #eee;padding-top:20px}
+#bindContent .actions{display:grid;justify-items:start;gap:4px}
+#bindContent .actions button{padding:2px 0}
+#bindContent .trigger-toolbar .actions{display:flex}
+#bindContent .trigger-toolbar .btn{padding:0 16px}
+.dialog:has(.mode-preview){width:min(420px,100%)}
+.mode-preview .phone{margin:8px auto}
+.mode-preview .phone:before{left:50%;transform:translateX(-50%)}
+#main .row:has(#appleEnabled) .label{width:auto}
+
+.slide.product-info .dialog{width:min(900px,100vw);height:100dvh;max-height:100dvh}
+.product-info .card-head{gap:12px;min-height:56px;padding:10px 24px}
+.product-info .dialog-body{padding:8px 24px 34px;overscroll-behavior:contain}
+.product-info h3{margin:22px 0 24px;padding-bottom:11px;border-bottom:1px dashed #eee;font-size:16px}
+.product-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:15px;padding-left:3px}
+.product-facts>div{display:flex;line-height:22px;padding-right:12px;overflow-wrap:anywhere}
+.product-facts .field-title{color:#888;flex:none}
+.product-info .dialog-foot{justify-content:space-between;padding:8px 16px;flex:none}
+.product-info .dialog-foot .btn{min-width:100px}
+.product-info .dialog-foot .btn:first-child{min-width:114px}
+.product-info .pick-copy{vertical-align:middle}
+.product-info .price-line{display:grid;grid-template-columns:90px 31% 1fr;gap:6%;margin:10px 2px;align-items:center}
+.product-info .price-line .tag{justify-content:center}
+.product-info .price-line b{display:inline-block;font-weight:400;min-width:84px}
+.product-info .price-line .muted{color:#909090}
+.product-info .group-name{color:var(--purple)}
+@media(max-width:660px){.product-facts{grid-template-columns:1fr}.product-info .price-line{grid-template-columns:80px 1fr;gap:6px 14px}.product-info .price-line .tag{grid-row:span 2}.product-info .dialog-body{padding-inline:14px}}
+.dialog:has(.discard-mode){width:min(470px,94vw)}
+.discard-mode{line-height:1.85}
+.dialog-back.switch-picker{padding:0}
+.switch-picker .dialog{width:min(1440px,98vw);height:min(96vh,920px);max-height:96vh;border-radius:9px}
 .switch-picker .card-head{padding:19px 24px 0}
 .switch-picker .card-head button{color:#888}
 .switch-picker .dialog-body{display:flex;flex:1;min-height:0;flex-direction:column;padding:20px 40px 0;gap:16px}
@@ -215,7 +273,7 @@ body:has(#modal:not(:empty)){overflow:hidden}
 .pick-search select:has(option[value=""]:checked){color:#bfbfbf}
 .pick-search button{justify-self:start}
 .pick-scroll{flex:1;min-height:165px;overflow:auto;border:1px solid #eee;border-bottom:none;border-radius:7px 7px 0 0}
-.pick-scroll table{min-width:1120px;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.pick-scroll table{min-width:1160px;table-layout:fixed;border-collapse:separate;border-spacing:0}
 .pick-scroll :is(td,th){border:none;border-right:1px solid #eee;border-bottom:1px solid #eee;padding:7px 9px;line-height:2.1;overflow-wrap:anywhere}
 .pick-scroll th{position:sticky;top:0;z-index:1;height:40px;padding-block:4px}
 .pick-scroll tbody tr{cursor:pointer}.pick-scroll tbody tr:hover{background:#fafafa}
@@ -223,7 +281,14 @@ body:has(#modal:not(:empty)){overflow:hidden}
 .pick-scroll input{accent-color:#7955f5;width:16px;height:16px;margin:0;vertical-align:middle}
 .pick-scroll .pick-discount{line-height:1.85}
 .pick-discount summary{list-style:none;color:#7651f6;text-align:right;cursor:pointer}
-.pick-price{display:grid;grid-template-columns:24% 32% 1fr;gap:5%;align-items:center;white-space:nowrap}
+.pick-disabled,.pick-disabled input{cursor:not-allowed!important}
+.pick-scroll tr:has(input:checked) td{background:#f7f5ff}
+.pick-scroll td:first-child{text-align:center}
+.pick-scroll summary{color:var(--purple);cursor:pointer;list-style:none;text-align:right}
+.price-more summary:before{content:"查看更多"}
+.price-more[open] summary:before{content:"收起"}
+.pick-pages button:disabled{color:#bbb;cursor:default}
+.pick-price{display:grid;grid-template-columns:21% 30% 1fr;gap:4%;align-items:center;white-space:nowrap}
 .pick-price .tag{justify-content:center}
 .tag.sky{background:#e6f4ff;border:1px solid #91caff;color:#1677ff}
 .pick-copy,.pick-pages button{background:none;color:#7651f6;border:none;padding:0 4px}
@@ -285,7 +350,11 @@ body:has(#modal:not(:empty)){overflow:hidden}
   <div class="toast" id="ref-toast" role="status" hidden></div>
   </section><main class="main" id="main"></main></div></div><div id="modal"></div><div id="toast" class="toast" hidden></div>
 <script>
-const state={page:'catalog',appleTab:'material',googleTab:'retention',appleMode:'promotion',appleProduct:null,appleEnabled:true,defaultMaterial:null,triggerProducts:[{productId:'7522858918813650875',targetIds:['7522858918813650875']},{productId:'7522857116612023001',targetIds:[]}],activeTriggerId:null,pendingRetentionSelection:null,appleMaterial:'促销优惠挽留物料',googleOffers:[{id:'RET-G-201',name:'Google 月卡挽留优惠',product:'Google 连续包月会员',status:'已同步',paid:2,frequency:'多次，冷却 12 天',eligibility:'尝试取消订阅的用户-默认规则'}],materialType:'promotion'};
+const state={page:'catalog',appleTab:'material',googleTab:'retention',appleMode:'promotion',appleProduct:null,get defaultMaterial(){return modeDrafts[this.appleMode].defaultMaterial??this.appleMaterial},
+set defaultMaterial(value){modeDrafts[this.appleMode].defaultMaterial=value},
+get triggerProducts(){return modeDrafts[this.appleMode].triggerProducts},
+set triggerProducts(value){modeDrafts[this.appleMode].triggerProducts=value},
+activeTriggerId:null,pendingRetentionSelection:null,appleMaterial:'促销优惠挽留物料',googleOffers:[{id:'RET-G-201',name:'Google 月卡挽留优惠',product:'Google 连续包月会员',status:'已同步',paid:2,frequency:'多次，冷却 12 天',eligibility:'尝试取消订阅的用户-默认规则'}],materialType:'promotion'};
 const products=[{name:'连续包月会员',id:'7522858918813650875',status:'正常',region:'中国大陆'},{name:'连续包季会员',id:'7522856100903031002',status:'正常',region:'中国大陆'},{name:'连续包年会员',id:'7522857116612023001',status:'正常',region:'中国大陆'},{name:'已下架会员',id:'7522854100903031004',status:'下架',region:'中国大陆'}];
 const promos=[{id:'PROMO-A-301',code:'monthly_20off',name:'月卡新客 8 折',product:'连续包月会员',region:'中国大陆',status:'生效中',discount:'首期 8 折',legacy:true,priority:10},{id:'PROMO-A-302',code:'quarter_30off',name:'季卡限时 7 折',product:'连续包季会员',region:'中国大陆',status:'生效中',discount:'首期 7 折',legacy:true,priority:10},{id:'PROMO-A-303',code:'year_40off',name:'年卡 6 折',product:'连续包年会员',region:'中国大陆',status:'生效中',discount:'首期 6 折',legacy:true,priority:20},{id:'PROMO-A-304',code:'monthly_winback',name:'月卡续订 7 折',product:'连续包月会员',region:'中国大陆',status:'生效中',discount:'首期 7 折',usage:'both',paid:1,frequency:'multiple',cooldown:6,priority:20},{id:'PROMO-A-305',code:'year_winback',name:'年卡挽留 6 折',product:'连续包年会员',region:'中国大陆',status:'生效中',discount:'首期 6 折',usage:'retention',paid:6,frequency:'once',cooldown:null,priority:10}];
 const eligibleOffers=p=>promos.filter(o=>belongs(o,p)&&o.status==='生效中'&&['both','retention'].includes(o.usage)).sort((a,b)=>a.priority-b.priority);
@@ -347,8 +416,45 @@ function selectedUsage(name){
 function overview(){return `<div class="topline"><div><div class="eyebrow">SOLUTION WALKTHROUGH</div><h1 class="title">解约挽留方案 Demo</h1><p class="sub">按平台查看配置路径、核心规则和接受挽留后的记录。点击左侧导航开始演示。</p></div><span class="topbadge">基于最新结论更新</span></div><div class="kpi"><div class="mini">苹果挽留模式<strong>3 种</strong><p>促销优惠 &gt; 切换订阅 &gt; 文案挽留</p></div><div class="mini">苹果同商品触发<strong>可多次</strong><p>按具体优惠的频次与冷却期判断</p></div><div class="mini">Google 挽留优惠<strong>独立类型</strong><p>与自定义优惠并列配置</p></div></div>${card('本次改动范围',`<div class="grid"><div class="mini"><h3>苹果侧</h3><p>物料新增促销优惠模式；配置挽留商品；配置优惠适用场景，可勾选正常购买、解约挽留，支持多选；复用唯一促销 code。</p><button class="btn primary" data-page="bind">查看苹果流程</button></div><div class="mini"><h3>Google 侧</h3><p>新增独立挽留优惠列表与配置表单；后台创建并同步 Google，优惠下发由 Google 控制。</p><button class="btn primary" data-page="catalog">前往商品列表</button></div></div>`)}${card('演示关键状态',`<div class="steps"><span class="step">物料配置</span><span class="arrow">→</span><span class="step">挽留商品配置</span><span class="arrow">→</span><span class="step">促销优惠适用场景与规则</span><span class="arrow">→</span><span class="step">资格与优先级</span><span class="arrow">→</span><span class="step">合约 / 订单记录</span></div><p class="hint">苹果同一商品可多次触发解约挽留；促销优惠是否可重复享受，由该优惠的频次和冷却期控制。</p>`)}`}
 function appleMaterial(){return card('解约挽留物料添加',`${section('基础信息')}<div class="row"><label class="label req">挽留物料名称</label><input class="control" id="materialName" value="${esc(state.appleMaterial)}"></div><div class="row"><span class="label req">挽留类型</span><label class="radio"><input type="radio" name="materialType" value="copy" ${state.materialType==='copy'?'checked':''}>文案提示挽留</label><label class="radio"><input type="radio" name="materialType" value="switch" ${state.materialType==='switch'?'checked':''}>切换订阅商品</label><label class="radio"><input type="radio" name="materialType" value="promotion" ${state.materialType==='promotion'?'checked':''}>促销优惠</label></div><div class="section-label">多语言文案</div><div class="language">${Object.keys(copies).map(x=>`<button data-language="${x}" class="${language===x?'chosen':''}">${x}</button>`).join('')}<button data-action="add-language">＋ 添加语言</button></div><div class="row"><label class="label req">默认挽留标题文案</label><input class="control" id="copyTitle" value="${esc(copies[language][0])}"></div><div class="row"><label class="label req">默认挽留内容文案</label><textarea class="control" id="copyText">${esc(copies[language][1])}</textarea></div><div class="actions"><button class="btn primary" data-action="save-material">保存物料</button><button class="btn" data-page="bind">下一步：配置挽留商品</button></div>`)}
 function currentTrigger(){return state.draft||state.triggerProducts.find(t=>t.productId===state.activeTriggerId)}
-function appleBind(){return card('解约挽留配置',`<div class="row"><span class="label">开启解约挽留</span><label class="switch"><input id="appleEnabled" type="checkbox" ${state.appleEnabled?'checked':''}><span></span></label><span class="hint">关闭后不触发任何挽留模式</span></div><div id="bindContent" style="display:${state.appleEnabled?'block':'none'}"><div class="row"><span class="label req">挽留模式</span><label class="radio"><input name="appleMode" type="radio" value="copy" ${state.appleMode==='copy'?'checked':''}>文案提示挽留</label><label class="radio"><input name="appleMode" type="radio" value="switch" ${state.appleMode==='switch'?'checked':''}>切换订阅商品</label><label class="radio"><input name="appleMode" type="radio" value="promotion" ${state.appleMode==='promotion'?'checked':''}>促销优惠</label></div><div class="mode-note">同一商品可配置多种挽留模式。系统按<strong>促销优惠 &gt; 切换订阅商品 &gt; 文案提示挽留</strong>的优先级依次判断。<br>若当前模式不满足触发条件，系统会继续尝试下一种已配置的模式。</div><div class="row" style="align-items:flex-start"><span class="label">示意图</span><div class="phone"><h4>确认取消订阅</h4><p>取消后，会员权益将在当前订阅周期结束时失效。</p><div class="offer-preview">${state.appleMode==='promotion'?'继续订阅，享受专属优惠':state.appleMode==='switch'?'切换订阅，节省更多':'继续享受会员权益'}</div><div class="phone-btn">保留订阅</div></div></div><div class="row"><span class="label req">默认挽留物料</span><select class="control" id="defaultMaterial">${[state.appleMaterial,'切换订阅物料','文案提示挽留物料'].map(x=>`<option ${state.defaultMaterial===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div><div class="trigger-toolbar"><h3>可触发挽留的商品列表</h3><div class="actions"><button class="btn primary" data-action="add-trigger">添加商品</button><span>已选中 ${state.triggerProducts.length} 个商品</span></div></div><div class="table-wrap"><table><thead><tr><th>订阅等级</th><th>商品基本信息</th><th>订阅信息</th><th>会员信息</th><th>商品状态</th><th>默认挽留物料绑定状态</th><th>操作</th></tr></thead><tbody>${state.triggerProducts.length?state.triggerProducts.map(t=>{let p=products.find(x=>x.id===t.productId),target=t.targetIds?.length;return `<tr class="trigger-row"><td>2</td><td><strong>${p.name}</strong><div class="hint">ID：${p.id}</div></td><td>订阅类型：续期<div class="hint">订阅周期：${p.name.includes('年')?'包年':p.name.includes('季')?'包季':'包月'}</div></td><td>会员名称：Wink会员<div class="hint">会员类型：普通会员</div></td><td>${tag(p.status)}</td><td>${target||state.appleMode==='copy'?tag('已配置'):tag('未配置')}</td><td><div class="actions"><button class="btn link" data-action="product-detail" data-id="${p.id}">商品详情</button>${state.appleMode==='copy'?'':`<button class="btn link" data-action="configure-trigger" data-id="${p.id}">挽留商品配置</button>`}<button class="btn link danger" data-action="remove-trigger" data-id="${p.id}">删除</button></div></td></tr>`}).join(''):'<tr><td colspan="7" class="empty">暂无可触发商品，请点击“添加商品”</td></tr>'}</tbody></table></div></div><div class="submitbar"><button class="btn" data-action="cancel-bind">取消</button><button class="btn primary" data-action="save-bind">提交</button></div>`)}
-function appleRules(){let options=promos.filter(o=>o.status==='生效中'&&(o.usage==='both'||o.usage==='retention')).sort((a,b)=>a.priority-b.priority);return `${card('触发与下发规则',`<div class="alert">同一商品可以多次触发解约挽留。促销优惠能否再次享受，取决于该优惠设置的一次性或多次享受规则，以及冷却期是否结束。</div><div class="grid"><div class="mini"><h3>模式优先级</h3><p>促销优惠 → 切换订阅 → 文案挽留。高优先级未满足条件时，继续判断下一模式。</p></div><div class="mini"><h3>优惠下发前提</h3><p>挽留商品状态正常，促销优惠生效且适用于挽留；再判断付费订阅时长、频次和冷却期。</p></div><div class="mini"><h3>同商品价格保护</h3><p>若优惠后的下期代扣金额未低于正常下期代扣金额，建议不下发。</p></div><div class="mini"><h3>跨商品价格保护</h3><p>折算后的下期代扣金额未低于正常下期代扣金额，建议不下发。</p></div></div><div class="section-label">模拟规则判断</div><div class="row"><label class="label">演示优惠</label><select class="control" id="ruleOffer">${options.map(o=>`<option value="${o.id}">${esc(o.name)} · ${o.frequency==='multiple'?`多次，冷却 ${o.cooldown} 个月`:'一次性'}</option>`).join('')}</select></div><div class="row"><span class="label">是否享受过该优惠</span><label class="radio"><input type="radio" name="used" value="no" checked>否</label><label class="radio"><input type="radio" name="used" value="yes">是</label></div><div class="row"><span class="label">冷却期</span><label class="radio"><input type="radio" name="coolPassed" value="yes" checked>已结束</label><label class="radio"><input type="radio" name="coolPassed" value="no">未结束</label></div><div class="row"><span class="label">商品 / 优惠状态</span><label class="radio"><input type="radio" name="normal" value="yes" checked>均正常</label><label class="radio"><input type="radio" name="normal" value="no">存在异常</label></div><div class="row"><span class="label">折后下期金额</span><label class="radio"><input type="radio" name="cheaper" value="yes" checked>低于正常金额</label><label class="radio"><input type="radio" name="cheaper" value="no">未降低</label></div><button class="btn primary" data-action="evaluate">查看判断结果</button><div id="ruleResult" style="margin-top:16px"></div>`)}${card('接受挽留后',`<p>继续订阅当前商品：沿用原合约，合约及后续优惠扣费订单记录优惠 ID 和“挽留优惠”标记。</p><p>切换到其他商品：解约旧合约并创建新合约，新合约关联旧合约，记录优惠 ID 和“挽留优惠”标记。</p><button class="btn" data-page="records">查看记录示例</button>`)}`}
+function triggerStatus(t,error){
+ if(state.appleMode==='copy')return tag(state.defaultMaterial?'已配置':'待选物料');
+ if(!error)return tag('已配置');
+ const status=t.targetIds.length?'优惠不可用':'未配置';
+ return `<span class="tag missing-target">${status}</span>${attemptedBind?`<div class="bind-error">${error.message}</div>`:''}`;
+}
+function appleBind(){
+ const mode=state.appleMode,enabled=modeDrafts[mode].enabled;
+ const disabled=editingMode?'':'disabled';
+ const current=bindIssues();
+ const materialInvalid=attemptedBind&&current.some(i=>i.action==='material');
+ return card('解约挽留配置',`<div id="bindContent">
+ <div class="mode-note">每种模式单独开启和提交。同一商品可加入多种模式，系统按 <strong>促销优惠 → 切换订阅商品 → 文案提示挽留</strong> 依次判断已开启的模式，命中后停止。</div>
+ <div class="mode-tabs" role="group" aria-label="挽留模式配置">
+ ${Object.entries(modeNames).map(([key,name])=>`<button data-action="view-mode" data-mode="${key}" aria-pressed="${key===mode}">${name}</button>`).join('')}
+ </div>
+ <div class="mode-context">
+ <label for="appleEnabled">开启${modeNames[mode]}</label><label class="switch"><input id="appleEnabled" type="checkbox" ${enabled?'checked':''} ${disabled}><span></span></label>
+ <span class="tag ${enabled?'green':'gray'}" id="modeStatus">${enabled?'已开启':'未开启'}</span>
+ ${modeChanged()?'<span class="hint">有未提交的修改。</span>':''}
+ ${editingMode?'':'<button class="btn primary" data-action="edit-bind">编辑</button>'}
+ </div>
+ <div>
+ <div class="row material-row">
+ <label class="label${enabled?' req':''}" for="defaultMaterial" >默认挽留物料：</label>
+ <div class="material-field">
+ <select class="control" id="defaultMaterial" ${disabled} ${enabled?'required':''} aria-invalid="${materialInvalid}" ${materialInvalid?'aria-describedby="materialError"':''}>
+ ${[state.appleMaterial,'切换订阅物料','文案提示挽留物料'].map(x=>`<option ${state.defaultMaterial===x?'selected':''}>${esc(x)}</option>`).join('')}
+ </select>
+ ${state.defaultMaterial?`<button type="button" class="clear-material" ${disabled} data-action="clear-material" aria-label="清空默认挽留物料" title="清空"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5.5 5.5l5 5m0-5l-5 5" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></button>`:''}
+ ${materialInvalid?'<div id="materialError" role="alert">请选择默认挽留物料</div>':''}
+ </div>
+ <button class="btn link" data-action="preview-mode">查看挽留示意图</button></div>
+ <div class="trigger-toolbar"><h3>${modeNames[state.appleMode]} · 触发商品（${state.triggerProducts.length} 个）</h3><div class="actions"><button class="btn primary" ${disabled} data-action="add-trigger">添加触发商品</button></div></div>
+ <div class="table-wrap"><table><thead><tr><th>订阅等级</th><th>商品基本信息</th><th>订阅信息</th><th>会员信息</th><th>商品状态</th><th>${state.appleMode==='copy'?'挽留物料绑定状态':'挽留商品配置状态'}</th><th>操作</th></tr></thead><tbody>${state.triggerProducts.length?state.triggerProducts.map(t=>{let p=products.find(x=>x.id===t.productId),error=current.find(i=>i.productId===p.id);return `<tr class="trigger-row${attemptedBind&&error?' invalid':''}"><td>2</td><td><strong>${p.name}</strong><div class="hint">ID：${p.id}</div></td><td>订阅类型：续期<div class="hint">订阅周期：${p.name.includes('年')?'包年':p.name.includes('季')?'包季':'包月'}</div></td><td>会员名称：Wink会员<div class="hint">会员类型：普通会员</div></td><td>${tag(p.status)}</td><td class="trigger-status">${triggerStatus(t,error)}</td><td><div class="actions"><button class="btn link" data-action="product-detail" data-id="${p.id}">商品详情</button>
+ ${mode==='copy'?'':`<button class="btn link" data-action="configure-trigger" data-id="${p.id}">挽留商品配置</button>`}
+ <button class="btn link danger" ${disabled} data-action="remove-trigger" data-id="${p.id}">删除</button>
+ </div></td></tr>`}).join(''):`<tr><td colspan="7" class="empty">${attemptedBind?'<span class="bind-error" role="alert">请至少添加一个触发商品</span>':editingMode?'当前模式暂无触发商品，请点击“添加触发商品”':'当前模式暂无触发商品'}</td></tr>`}</tbody></table></div></div></div><div class="submitbar"><button class="btn" ${disabled} data-action="cancel-bind">取消</button><button class="btn primary" ${disabled} data-action="save-bind">提交</button></div>`)}
+function appleRules(){let options=promos.filter(o=>o.status==='生效中'&&(o.usage==='both'||o.usage==='retention')).sort((a,b)=>a.priority-b.priority);return `${card('触发与下发规则',`<div class="alert">同一商品可以多次触发解约挽留。促销优惠能否再次享受，取决于该优惠设置的一次性或多次享受规则，以及冷却期是否结束。</div><div class="grid"><div class="mini"><h3>模式优先级</h3><p>促销优惠 → 切换订阅 → 文案挽留。高优先级未满足条件时，继续判断下一模式。</p></div><div class="mini"><h3>优惠下发前提</h3><p>挽留商品状态正常，促销优惠生效且适用于挽留；再判断付费订阅时长、频次和冷却期。</p></div><div class="mini"><h3>同商品价格保护</h3><p>若优惠后的下期代扣金额未低于正常下期代扣金额，建议不下发。</p></div><div class="mini"><h3>跨商品价格保护</h3><p>折算后的下期代扣金额未低于正常下期代扣金额，建议不下发。</p></div></div><div class="section-label">模拟规则判断</div><div class="row"><label class="label">演示优惠</label><select class="control" id="ruleOffer">${options.map(o=>`<option value="${o.id}">${esc(o.name)} · ${o.frequency==='multiple'?`多次，冷却 ${o.cooldown} 天`:'一次性'}</option>`).join('')}</select></div><div class="row"><span class="label">是否享受过该优惠</span><label class="radio"><input type="radio" name="used" value="no" checked>否</label><label class="radio"><input type="radio" name="used" value="yes">是</label></div><div class="row"><span class="label">冷却期</span><label class="radio"><input type="radio" name="coolPassed" value="yes" checked>已结束</label><label class="radio"><input type="radio" name="coolPassed" value="no">未结束</label></div><div class="row"><span class="label">商品 / 优惠状态</span><label class="radio"><input type="radio" name="normal" value="yes" checked>均正常</label><label class="radio"><input type="radio" name="normal" value="no">存在异常</label></div><div class="row"><span class="label">折后下期金额</span><label class="radio"><input type="radio" name="cheaper" value="yes" checked>低于正常金额</label><label class="radio"><input type="radio" name="cheaper" value="no">未降低</label></div><button class="btn primary" data-action="evaluate">查看判断结果</button><div id="ruleResult" style="margin-top:16px"></div>`)}${card('接受挽留后',`<p>继续订阅当前商品：沿用原合约，合约及后续优惠扣费订单记录优惠 ID 和“挽留优惠”标记。</p><p>切换到其他商品：解约旧合约并创建新合约，新合约关联旧合约，记录优惠 ID 和“挽留优惠”标记。</p><button class="btn" data-page="records">查看记录示例</button>`)}`}
 // 按发起解约的合约归档，最后一列记录承接合约。
 const contractExamples={
  'CONTRACT-A-002':{item:0,history:[
@@ -453,6 +559,7 @@ function render(){
  $('#catalog').hidden=page!=='catalog';$('#main').hidden=page==='catalog';
  if(page==='catalog')refreshCatalog();
  else $('#main').innerHTML=({overview,records,material:appleMaterial,bind:appleBind,rules:appleRules}[page])();
+ if(page==='bind')$('#defaultMaterial').value=state.defaultMaterial;
  document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
  document.querySelectorAll('header button').forEach(x=>x.classList.toggle('current',x.dataset.page===(page==='records'?'records':'catalog')))
 }
@@ -463,6 +570,49 @@ function drawer(title,html,foot='',form=false){
  const back=$('#back');back.classList.add('slide',form?'formPane':'listPane');
  if(!foot)back.querySelector('.dialog-foot').remove();
  if(form&&active)back.querySelector('.dialog-foot button').dataset.action='offers-back'
+}
+const detailCopy=value=>`<button class="pick-copy" aria-label="复制${esc(value)}" data-copy="${esc(value)}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M5 4h8v11H5zM3 12H2V1h8v1"/></svg></button>`;
+let findCatalogProduct;
+function showProductDetail(row){
+ const p=productOptions(true).find(item=>item.id===row.id);
+ const google=googleRow(row),listed=row.isListed!==false;
+ const platform=google?'Google':'iOS/macOS';
+ const cycle=p?.cycle||(row.name.includes('年')?'1 年':row.name.includes('季')?'3 个月':row.name.includes('月')?'1 个月':'—');
+ const group=google?'Google 订阅群组':'iOS 订阅群组';
+ const facts=(title,items)=>`<section><h3>${title}</h3><div class="product-facts">${items.map(([key,value])=>`<div><span class="field-title">${key}：</span><span>${value||'—'}</span></div>`).join('')}</div></section>`;
+ const code=value=>value?esc(value)+detailCopy(value):'—';
+ const prices=p? [['默认价格','$',p.usd],[p.region,p.currency,p.price],['中国香港','HK$',p.hkd],['美国','$',p.usd]]:[];
+ const detail=facts('基本信息',[
+  ['商品名称',esc(row.name)],['商品 ID',code(row.id)],['商品类型','续期订阅'],
+  ['商品状态',listed?'<span class="tag green">已上架</span>':tag('已下架')],
+  ['来源平台',google?'Google':' &nbsp;iOS/macOS'],['商品介绍',esc(row.description)]
+ ])+facts('订阅属性',[
+  ['订阅类型','续期'],['订阅周期',cycle],['订阅群组',`<span class="group-name">${group}</span>`],['订阅等级','2']
+ ])+facts('会员属性',[
+  ['会员名称',`Wink会员（编码：${code('4')}）`],['会员类型','普通会员'],['归属应用','Wink']
+ ])+facts('地区属性',[['投放地区','所有地区']])+
+ `<section><h3>商品地区价格</h3>${prices.map(([region,symbol,amount],i)=>`<div class="price-line"><span class="tag ${i?'sky':'green'}">${region}</span><span><b>原价：</b><span class="muted">${symbol} 无</span></span><span><b>实际价格：</b>${symbol} ${amount.toFixed(2)}</span></div>`).join('')||'—'}</section>`+
+ facts('商品生效时间',[['开始时间',esc(row.start)],['结束时间',esc(row.end)]]);
+ const base=facts('基础配置',[['商品名称',esc(row.name)],['商品 ID',code(row.id)],['第三方商品 ID',code(row.thirdId)],['支付渠道',esc(row.channel)],['来源平台',platform],['已加入的模式',joinedModes(row.id)]])+
+ facts('操作信息',[['创建时间',esc(row.created)],['更新时间',esc(row.updated)],['上架时间',esc(row.listed)]]);
+ drawer('商品详情',detail,'<button class="btn" id="detailBase">查看基础配置</button><button class="btn" data-action="close">关闭</button>');
+ const layer=$('#back'),body=layer.querySelector('.dialog-body'),toggle=$('#detailBase');
+ layer.classList.add('product-info');
+ let basic=false,scroll=0;
+ toggle.onclick=()=>{
+  if(!basic)scroll=body.scrollTop;
+  basic=!basic;
+  body.innerHTML=basic?base:detail;
+  body.scrollTop=basic?0:scroll;
+  layer.querySelector('h2').textContent=basic?'商品基础配置':'商品详情';
+  toggle.textContent=basic?'返回商品详情':'查看基础配置';
+ };
+ body.onclick=async e=>{
+  const btn=e.target.closest('[data-copy]');
+  if(!btn)return;
+  try{await navigator.clipboard.writeText(btn.dataset.copy);toast('已复制')}catch{toast('复制失败')}
+ };
+ layer.querySelector('[data-action="close"]').focus();
 }
 function showOffers(row){
  active=row;
@@ -478,7 +628,7 @@ document.addEventListener('click',e=>{
  
  if(a==='google-detail'){
  const o=state.googleOffers.find(x=>x.id===b.dataset.promo);
- drawer('挽留优惠详情',info(active)+section('优惠属性')+'<p>'+esc(o.name)+'　'+esc(o.code||o.id)+'</p><p>'+o.eligibility+'</p><p>付费满 '+o.paid+' 个月　'+o.frequency+'</p><p>付款方案　'+(o.paymentPlan||'预付')+'</p><p>'+(o.method||'周期性付款')+'　'+(o.periods||3)+' 期</p>', '<button class="btn" data-action="offers-back">返回列表</button>',true)
+ drawer('挽留优惠详情',info(active)+section('优惠属性')+'<p>'+esc(o.name)+'　'+esc(o.code||o.id)+'</p><p>'+o.eligibility+'</p><p>付费满 '+o.paid+' 天　'+o.frequency+'</p><p>付款方案　'+(o.paymentPlan||'预付')+'</p><p>'+(o.method||'周期性付款')+'　'+(o.periods||3)+' 期</p>', '<button class="btn" data-action="offers-back">返回列表</button>',true)
  }
 })
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').firstElementChild)closeModal()})
@@ -508,82 +658,133 @@ document.addEventListener('click',e=>{
  rememberCopy();language=b.dataset.language||$('#newLanguage').value;copies[language]??=['',''];closeModal();render()
 })
 
-function triggerPicker(){modal('添加可触发挽留的商品',`<p class="hint">支持多选；已在列表中的商品不可重复添加。</p><div class="table-wrap"><table><thead><tr><th>选择</th><th>商品基本信息</th><th>订阅信息</th><th>商品状态</th></tr></thead><tbody>${products.map(p=>`<tr><td><input type="checkbox" name="triggerPick" value="${p.id}" ${state.triggerProducts.some(t=>t.productId===p.id)||p.status!=='正常'?'disabled':''}></td><td>${p.name}<div class="hint">${p.id}</div></td><td>${p.name.includes('年')?'包年':p.name.includes('季')?'包季':'包月'} · 续期</td><td>${tag(p.status)}</td></tr>`).join('')}</tbody></table></div>`,`<button class="btn" data-action="close">取消</button><button class="btn primary" data-action="save-trigger-picks">添加选中商品</button>`)}
+const modeNames={promotion:'促销优惠',switch:'切换订阅商品',copy:'文案提示挽留'};
+const [monthly,quarterly,annual]=products;
 const modeDrafts={
- promotion:{defaultMaterial:null,triggerProducts:state.triggerProducts},
- switch:{defaultMaterial:'切换订阅物料',triggerProducts:[]},
- copy:{defaultMaterial:'文案提示挽留物料',triggerProducts:[]}
+ promotion:{enabled:true,defaultMaterial:state.appleMaterial,triggerProducts:[
+  {productId:monthly.id,targetIds:[monthly.id]},
+  {productId:annual.id,targetIds:[annual.id]}
+ ]},
+ switch:{enabled:true,defaultMaterial:'切换订阅物料',triggerProducts:[{productId:monthly.id,targetIds:[quarterly.id]}]},
+ copy:{enabled:true,defaultMaterial:'文案提示挽留物料',triggerProducts:[{productId:monthly.id,targetIds:[]}]}
 };
-const savedModes=structuredClone(modeDrafts);
-let savedEnabled=state.appleEnabled;
-function cacheMode(){
- const {defaultMaterial,triggerProducts}=state;
- modeDrafts[state.appleMode]={defaultMaterial,triggerProducts};
+function joinedModes(id){
+ return Object.keys(modeNames).filter(mode=>modeDrafts[mode].triggerProducts.some(t=>t.productId===id))
+  .map(mode=>modeNames[mode]).join('、')||'—';
 }
-function changeMode(mode){
- cacheMode();
- Object.assign(state,modeDrafts[mode],{appleMode:mode,activeTriggerId:null,draft:null});
+const savedModes=structuredClone(modeDrafts);
+let attemptedBind=false,editingMode=false;
+function modeChanged(){
+ const mode=state.appleMode;
+ const snapshot=({enabled,defaultMaterial,triggerProducts})=>JSON.stringify([
+  enabled,defaultMaterial,triggerProducts.map(t=>[t.productId,t.material||'',t.targetIds])
+ ]);
+ return snapshot(modeDrafts[mode])!==snapshot(savedModes[mode]);
+}
+function resetMode(next){
+ modeDrafts[state.appleMode]=structuredClone(savedModes[state.appleMode]);
+ attemptedBind=false;
+ editingMode=false;
+ Object.assign(state,{appleMode:next,activeTriggerId:null,draft:null});
  render();
 }
+function changeMode(next){
+ if(next===state.appleMode)return;
+ $('#toast').hidden=true;
+ if(!modeChanged())return resetMode(next);
+ modal('不保存修改并切换？',
+  `<div class="discard-mode">「${modeNames[state.appleMode]}」有未保存的修改。切换到「${modeNames[next]}」后，本次修改将丢失。</div>`,
+  `<button class="btn" data-action="close">继续编辑</button><button class="btn primary" data-action="discard-mode" data-mode="${next}">不保存并切换</button>`);
+ $('#back .dialog-foot [data-action="close"]').focus();
+}
+function bindIssues(){
+ const issues=[],mode=state.appleMode,draft=modeDrafts[mode];
+ if(!draft.defaultMaterial)issues.push({action:'material'});
+ if(!draft.triggerProducts.length)issues.push({action:'add'});
+ if(mode==='copy')return issues;
+ for(const t of draft.triggerProducts){
+  const message=!t.targetIds.length?'请配置挽留商品':t.targetIds.length>1?'只能配置 1 个挽留商品':needsOffer(t.targetIds,mode)?'缺少可用的挽留优惠':'';
+  if(message)issues.push({message,productId:t.productId,action:'product'});
+ }
+ return issues;
+}
 function saveBind(){
- cacheMode();
- savedModes[state.appleMode]=structuredClone(modeDrafts[state.appleMode]);
- savedEnabled=state.appleEnabled;
+ const mode=state.appleMode,issues=modeDrafts[mode].enabled?bindIssues():[];
+ if(issues.length){
+  attemptedBind=true;
+  $('#toast').hidden=true;
+  render();
+  const selector={material:'#defaultMaterial',product:'.invalid [data-action="configure-trigger"]',add:'[data-action="add-trigger"]'};
+  const field=$('#bindContent '+selector[issues[0].action]);
+  field.focus({preventScroll:true});
+  (field.closest('.trigger-row,.material-row')||field).scrollIntoView({block:'center'});
+  return;
+ }
+ savedModes[mode]=structuredClone(modeDrafts[mode]);
+ editingMode=false;
+ attemptedBind=false;
+ render();
+ toast(modeNames[mode]+(savedModes[mode].enabled?'配置已提交':'未开启，配置已保留'));
 }
 function triggerConfigModal(){
  const t=currentTrigger(),promo=state.appleMode==='promotion';
- const materials=[state.defaultMaterial||state.appleMaterial,'切换订阅物料','文案提示挽留物料'];
- modal('挽留商品配置',`<div class="actions" style="margin-bottom:18px"><span class="req">添加挽留商品</span><button class="btn primary" data-action="pick-product">添加商品</button></div>
+ const materials=[state.defaultMaterial||state.appleMaterial,'切换订阅物料','文案提示挽留物料',...(t.material?[t.material]:[])];
+ modal(modeNames[state.appleMode]+' · '+products.find(p=>p.id===t.productId).name+' · 挽留商品配置',`<div class="actions" style="margin-bottom:18px"><span class="req">挽留商品</span><button class="btn primary" ${editingMode?'':'disabled'} data-action="pick-product">${t.targetIds.length?'更换商品':'添加商品'}</button><span class="hint">每个触发商品只能配置 1 个挽留商品</span></div>
  <div class="table-wrap"><table><thead><tr><th>订阅等级</th><th>商品基本信息</th><th>订阅信息</th><th>会员信息</th><th>商品状态</th><th>默认挽留物料绑定状态</th>${promo?'<th>挽留可用优惠</th>':''}<th>操作</th></tr></thead>
  <tbody>${t.targetIds?.length?targetRows(t):'<tr><td colspan="8" class="empty">暂无商品，请点击「添加商品」选择</td></tr>'}</tbody></table></div>
- <div class="actions" style="margin-top:24px"><span class="req">挽留物料</span><select class="control" id="targetMaterial" style="flex:1"><option value="">使用默认物料（${esc(materials[0])}）</option>${[...new Set(materials)].map(x=>`<option ${x===t.material?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`,`<button class="btn" data-action="close">取消</button><button class="btn primary" data-action="finish-trigger-config">保存</button>`,true)
+ <div class="actions" style="margin-top:24px"><span class="req">挽留物料</span><select class="control" ${editingMode?'':'disabled'} id="targetMaterial" style="flex:1"><option value="">使用默认物料（${esc(materials[0])}）</option>${[...new Set(materials)].map(x=>`<option ${x===t.material?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`,`<button class="btn" data-action="close">取消</button><button class="btn primary" ${editingMode?'':'disabled'} data-action="finish-trigger-config">保存</button>`,true)
 }
-function productOptions(){
- const domestic=products.slice(0,3).map((p,i)=>({
-  ...p,third:catalogRows.find(x=>x.id===p.id).thirdId,cycle:['1 个月','3 个月','1 年'][i],
-  price:[30,78,268][i],currency:'¥',member:'Wink会员',platform:'苹果',pay:'IAB 支付（苹果）',
+function productOptions(forTrigger=false){
+ const domestic=products.slice(0,forTrigger?4:3).map((p,i)=>({
+  ...p,third:catalogRows.find(x=>x.id===p.id)?.thirdId||'',cycle:['1 个月','3 个月','1 年','1 个月'][i],
+  price:[30,78,268,30][i],usd:[4.99,11.99,39.99,4.99][i],hkd:[33,88,298,33][i],currency:'¥',member:'Wink会员',platform:'苹果',pay:'IAB 支付（苹果）',
   offers:promos.filter(o=>belongs(o,p)&&o.status==='生效中').map(o=>o.name)
  }));
  const overseas=[
  {id:'7506656485045468594',name:'俄罗斯-SVIP连续包年（7天试用）',third:'wink.ru.svip.annual',cycle:'1 年',member:'Wink SVIP',price:5190,intro:'免费试用 7 天'},
  {id:'7501563907220471678',name:'俄罗斯-VIP连续包月',third:'wink.ru.vip.monthly',cycle:'1 个月',member:'Wink会员',price:799}
  ].map(x=>({...x,region:'俄罗斯',currency:'₽',platform:'DukPay',pay:'DukPay 支付（海外）',offers:[]}));
- return (state.appleMode==="promotion"?domestic:[...overseas,...domestic]).map(p=>({...p,kind:'普通商品'}))
+ return (forTrigger||state.appleMode==="promotion"?domestic:[...overseas,...domestic]).map(p=>({...p,kind:'普通商品'}))
 }
 function selectedTargets(t){
  const list=productOptions();
  return (t.targetIds||[]).map(id=>list.find(p=>p.id===id)).filter(Boolean)
 }
 function targetRows(t){
- return selectedTargets(t).map(p=>`<tr><td>${p.member==='Wink SVIP'?1:2}</td><td>${esc(p.name)}<div class="hint">${p.id}</div></td><td>续期 · ${p.cycle}</td><td>${p.member}</td><td>${tag('正常')}</td><td>${t.material?'自定义':'使用默认物料'}</td>${state.appleMode==='promotion'?`<td>${offerCount(p)}</td>`:''}<td><button class="btn link danger" data-action="remove-switch"  data-id="${p.id}">删除</button></td></tr>`).join('')
+ return selectedTargets(t).map(p=>`<tr><td>${p.member==='Wink SVIP'?1:2}</td><td>${esc(p.name)}<div class="hint">${p.id}</div></td><td>续期 · ${p.cycle}</td><td>${p.member}</td><td>${tag('正常')}</td><td>${t.material?'自定义':'使用默认物料'}</td>${state.appleMode==='promotion'?`<td>${offerCount(p)}</td>`:''}<td><button class="btn link danger" ${editingMode?'':'disabled'} data-action="remove-switch"  data-id="${p.id}">删除</button></td></tr>`).join('')
 }
-function productPicker(){
- const t=currentTrigger(),all=productOptions(),selected=new Set(t.targetIds||[]);
+function productPicker(forTrigger=false){
+ const all=productOptions(forTrigger);
+ const selected=new Set(forTrigger?[]:currentTrigger().targetIds);
+ const existing=new Set(state.triggerProducts.map(t=>t.productId));
  const field=(key,label,values)=>`<label>${label}：${values?`<select name="${key}"><option value="">${key==='pay'?'请选择':''}</option>${values.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:`<input name="${key}" placeholder="请输入" autocomplete="off">`}</label>`;
  const options=k=>[...new Set(all.map(p=>p[k]))];
- modal('选择商品',`<form class="pick-search">
+ modal(forTrigger?'选择商品':'选择挽留商品（单选）',`<form class="pick-search">
  ${field('name','商品名称')}${field('id','商品 ID')}${field('third','第三方商品 ID')}
  ${field('cycle','订阅周期',options('cycle'))}${field('discount','优惠类型',['推介优惠','促销优惠','买赠优惠','商品加购','自定义优惠','无优惠'])}
  ${field('kind','商品扩展类型',options('kind'))}${field('platform','来源平台',options('platform'))}${field('pay','支付渠道',options('pay'))}
  <button class="btn primary" type="submit">查 询</button></form>
- <div class="pick-scroll"><table><colgroup><col style="width:36px"><col style="width:27%"><col style="width:12%"><col style="width:15%"><col style="width:11%"><col></colgroup>
+ <div class="pick-scroll"><table><colgroup><col style="width:36px"><col style="width:27%"><col style="width:12%"><col style="width:13%"><col style="width:11%"><col></colgroup>
  <thead><tr><th></th><th>商品基本信息</th><th>订阅信息</th><th>会员信息</th><th>优惠信息</th><th>商品价格</th></tr></thead><tbody></tbody></table></div>
  <div class="pick-pages"><span id="pickTotal"></span><button id="pickPrev" aria-label="上一页">‹</button><span id="pickNum"></span><button id="pickNext" aria-label="下一页">›</button><select aria-label="每页条数" id="pickSize"><option value="20">20 条/页</option><option value="10">10 条/页</option><option value="2">2 条/页</option></select></div>`,
  '<button class="btn" data-action="close">取消</button><button class="btn primary" id="confirmSwitch">确定</button>');
  const box=$('#back');box.classList.add('switch-picker');
  const form=box.querySelector('form'),body=box.querySelector('tbody'),size=$('#pickSize');
  let page=1,rows=all;
- const copy=value=>`<button class="pick-copy" aria-label="复制${esc(value)}" data-copy="${esc(value)}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M5 4h8v11H5zM3 12H2V1h8v1"/></svg></button>`;
+ const copy=detailCopy;
  function paint(){
   const limit=Number(size.value),start=(page-1)*limit;
   body.innerHTML=rows.slice(start,start+limit).map(p=>{
-   const price=label=>`<div class="pick-price"><span class="tag ${label==='默认价格'?'green':'sky'}">${label}</span><span>原价：　<span class="muted">${p.currency} 无</span></span><span>实际价格：　${p.currency} ${p.price.toFixed(2)}</span></div>`;
-   return `<tr><td><input aria-label="选择${esc(p.name)}" type="checkbox" value="${p.id}" ${selected.has(p.id)?'checked':''}></td>
-   <td>类型：<span class="tag sky">${p.kind}</span><br>商品 ID：${p.id}${copy(p.id)}<br>商品名称：${esc(p.name)}${copy(p.name)}<br>支付渠道：${p.pay}</td>
+   const price=(label,symbol,amount)=>`<div class="pick-price"><span class="tag ${label==='默认价格'?'green':'sky'}">${label}</span><span>原价：<span class="muted">${symbol} 无</span></span><span>实际价格： ${symbol} ${amount.toFixed(2)}</span></div>`;
+   const blocked=forTrigger&&(existing.has(p.id)||p.status!=='正常');
+   const modes=forTrigger?joinedModes(p.id):'—';
+   return `<tr class="${blocked?'pick-disabled':''}"><td><input aria-label="选择${esc(p.name)}" type="${forTrigger?'checkbox':'radio'}" name="pickedProduct" value="${p.id}" ${selected.has(p.id)?'checked':''} ${blocked?'disabled':''}></td>
+   <td>类型：<span class="tag sky">${p.kind}</span> ${blocked?tag(p.status!=='正常'?'下架':'当前模式已添加'):''}<br>商品 ID：${p.id}${copy(p.id)}<br>商品名称：${esc(p.name)}${copy(p.name)}<br>三方 ID：${p.third?esc(p.third)+copy(p.third):'—'}<br>支付渠道：${p.pay}${modes==='—'?'':'<div class="hint">已加入：'+modes+'</div>'}</td>
    <td>订阅类型：续期<br>订阅周期：${p.cycle}</td><td>会员名称：${p.member}<br>会员类型：普通会员</td>
-   <td class="pick-discount">推介优惠：${p.intro?1:'无'}<br>促销优惠：${p.offers.length||'无'}<br>${state.appleMode==='promotion'?offerCount(p)+'<br>':''}买赠优惠：无<br>商品加购：无<br>自定义优惠：无
+   <td class="pick-discount">推介优惠：${p.intro?1:'无'}<br>促销优惠：${p.offers.length||'无'}<br>${!forTrigger&&state.appleMode==='promotion'?offerCount(p)+'<br>':''}买赠优惠：无<br>商品加购：无<br>自定义优惠：无
    ${p.intro||p.offers.length?`<details><summary>查看详情</summary>${[p.intro,...p.offers].filter(Boolean).map(esc).join('<br>')}</details>`:''}</td>
-   <td>${price('默认价格')}${price(p.region)}</td></tr>`
+   <td>${price('默认价格',p.usd?'$':p.currency,p.usd??p.price)}${price(p.region,p.currency,p.price)}
+   ${p.hkd?`<details class="price-more"><summary></summary>${price('中国香港','HK$',p.hkd)}${price('美国','$',p.usd)}</details>`:''}</td></tr>`
   }).join('')||'<tr><td colspan="6" class="empty">暂无符合条件的商品</td></tr>';
   $('#pickTotal').textContent=(selected.size?'已选 '+selected.size+' 项　':'')+'共 '+rows.length+' 条';
   $('#pickNum').textContent=page;$('#pickPrev').disabled=page===1;$('#pickNext').disabled=start+limit>=rows.length;
@@ -598,7 +799,8 @@ function productPicker(){
   }));page=1;paint()
  };
  body.onchange=e=>{
-  const input=e.target;if(input.type!=='checkbox')return;
+  const input=e.target;if(input.name!=='pickedProduct')return;
+  if(!forTrigger)selected.clear();
   if(input.checked)selected.add(input.value);else selected.delete(input.value);
   $('#pickTotal').textContent=(selected.size?'已选 '+selected.size+' 项　':'')+'共 '+rows.length+' 条';
  };
@@ -608,17 +810,23 @@ function productPicker(){
   if(!e.target.closest('input,button,details'))e.target.closest('tr')?.querySelector('input')?.click()
  };
  $('#pickPrev').onclick=()=>{page--;paint()};$('#pickNext').onclick=()=>{page++;paint()};size.onchange=()=>{page=1;paint()};
- $('#confirmSwitch').onclick=()=>{if(!selected.size)return toast('请至少选择一个挽留商品');applyTargets([...selected])};
+ $('#confirmSwitch').onclick=()=>{
+  if(!selected.size)return toast(forTrigger?'请至少选择一个触发商品':'请选择一个挽留商品');
+  if(!forTrigger)return applyTargets([...selected]);
+  selected.forEach(productId=>state.triggerProducts.push({productId,targetIds:[]}));
+  closeModal();render();toast(`已添加 ${selected.size} 个触发商品`);
+ };
  paint()
 }
 function offerCount(p){
  const count=eligibleOffers(p).length;
  return `<span class="tag ${count?'green':'orange'}">挽留可用 ${count} 项</span>`
 }
-function needsOffer(ids){
- return state.appleMode==='promotion' && products.find(p=>ids.includes(p.id)&&!eligibleOffers(p).length)
+function needsOffer(ids,mode=state.appleMode){
+ return mode==='promotion' && products.find(p=>ids.includes(p.id)&&!eligibleOffers(p).length)
 }
 function applyTargets(ids){
+ if(ids.length!==1)return toast('请选择一个挽留商品');
  const missing=needsOffer(ids);
  if(missing){
    state.pendingRetentionSelection={ids,product:missing};
@@ -641,8 +849,8 @@ function guideNoOffer(){
  `<button class="btn" data-action="batch-trigger-offers" ${promos.some(o=>belongs(o,product)&&o.status==='生效中')?'':'disabled'}>批量修改已有优惠</button><button class="btn primary" data-action="new-trigger-offer">新增促销优惠</button>`);
  $('#back').classList.add('offer-guide');
 }
-function promoFrequencyFields(prefix,promo){return `<div class="row"><span class="label req">优惠频次</span><label class="radio"><input type="radio" name="${prefix}Freq" value="once" ${promo?.frequency!=='multiple'?'checked':''}>一次性</label><label class="radio"><input type="radio" name="${prefix}Freq" value="multiple" ${promo?.frequency==='multiple'?'checked':''}>可多次享受</label></div><div class="row" id="${prefix}CooldownRow" style="display:${promo?.frequency==='multiple'?'flex':'none'}"><label class="label req">冷却期</label><input class="control" id="${prefix}Cooldown" type="number" min="1" value="${promo?.cooldown??3}" style="width:110px;min-width:110px">个月</div>`}
-function batchEnable(fromTrigger=false){let target=fromTrigger?state.pendingRetentionSelection.product:active;modal('批量设置促销优惠适用场景',`<div style="margin-bottom:16px"><span class="muted">所属商品　</span>${esc(target.name)}</div><div class="table-wrap"><table><thead><tr><th scope="col"><label class="promo-all"><input type="checkbox" id="promoAll">全选</label></th><th>促销优惠</th><th>促销 code</th><th>当前适用场景</th></tr></thead><tbody>${promos.filter(o=>o.status==='生效中'&&(!target||belongs(o,target))).map(o=>`<tr><td><input type="checkbox" name="promoPick" value="${o.id}"></td><td>${esc(o.name)}</td><td class="code">${esc(o.code)}</td><td>${usageTag(o.usage)}</td></tr>`).join('')}</tbody></table></div><div class="section-label">批量设置</div>${promoFrequencyFields('m')}<div class="row"><span class="label req">适用场景</span>${usageChecks('mUsage','both',fromTrigger)}</div><div id="batchRetentionFields"><div class="row"><label class="label req">付费订阅时长</label><input class="control" id="mPaid" type="number" min="0" value="3" style="width:110px;min-width:110px">个月</div></div>`,`<button class="btn" data-action="${fromTrigger?'back-trigger-config':'close'}">取消</button><button class="btn primary" data-action="save-batch" data-return="${fromTrigger?'trigger':'list'}">保存到原促销优惠</button>`);
+function promoFrequencyFields(prefix,promo){return `<div class="row"><span class="label req">优惠频次</span><label class="radio"><input type="radio" name="${prefix}Freq" value="once" ${promo?.frequency!=='multiple'?'checked':''}>一次性</label><label class="radio"><input type="radio" name="${prefix}Freq" value="multiple" ${promo?.frequency==='multiple'?'checked':''}>可多次享受</label></div><div class="row" id="${prefix}CooldownRow" style="display:${promo?.frequency==='multiple'?'flex':'none'}"><label class="label req">冷却期</label><input class="control" id="${prefix}Cooldown" type="number" min="1" value="${promo?.cooldown??3}" style="width:110px;min-width:110px">天</div>`}
+function batchEnable(fromTrigger=false){let target=fromTrigger?state.pendingRetentionSelection.product:active;modal('批量设置促销优惠适用场景',`<div style="margin-bottom:16px"><span class="muted">所属商品　</span>${esc(target.name)}</div><div class="table-wrap"><table><thead><tr><th scope="col"><label class="promo-all"><input type="checkbox" id="promoAll">全选</label></th><th>促销优惠</th><th>促销 code</th><th>当前适用场景</th></tr></thead><tbody>${promos.filter(o=>o.status==='生效中'&&(!target||belongs(o,target))).map(o=>`<tr><td><input type="checkbox" name="promoPick" value="${o.id}"></td><td>${esc(o.name)}</td><td class="code">${esc(o.code)}</td><td>${usageTag(o.usage)}</td></tr>`).join('')}</tbody></table></div><div class="section-label">批量设置</div>${promoFrequencyFields('m')}<div class="row"><span class="label req">适用场景</span>${usageChecks('mUsage','both',fromTrigger)}</div><div id="batchRetentionFields"><div class="row"><label class="label req">付费订阅时长</label><input class="control" id="mPaid" type="number" min="0" step="1" required value="3" style="width:110px;min-width:110px">天</div></div>`,`<button class="btn" data-action="${fromTrigger?'back-trigger-config':'close'}">取消</button><button class="btn primary" data-action="save-batch" data-return="${fromTrigger?'trigger':'list'}">保存到原促销优惠</button>`);
  const all=$('#promoAll');
  const rows=[...all.closest('table').querySelectorAll('input[name="promoPick"]:enabled')];
  function syncSelection(){
@@ -658,7 +866,7 @@ function batchEnable(fromTrigger=false){let target=fromTrigger?state.pendingRete
  rows.forEach(row=>row.addEventListener('change',syncSelection));
  syncSelection();
 }
-function promoForm(promo,fromTrigger=false){let usage=promo?(promo.usage||'purchase'):(fromTrigger?'retention':'both'),target=fromTrigger?state.pendingRetentionSelection.product:active;drawer(promo?'编辑促销优惠':'设置促销优惠',`<div class="alert">促销标识符需与苹果后台一致。同一条促销优惠可用于正常购买和解约挽留。</div>${info(target)}${section("优惠属性")}<div class="row"><label class="label req">促销名称</label><input class="control" id="aName" value="${esc(promo?.name||'')}" placeholder="请输入优惠名称"></div><div class="row"><label class="label req">促销标识符</label><input class="control" id="aCode" value="${esc(promo?.code||'')}" placeholder="唯一促销 code" ${promo?'readonly':''}><span class="hint">${promo?'已有优惠的 code 保持不变':''}</span></div><input type="hidden" id="aProduct" value="${esc(target.name)}"><div class="row"><label class="label req">生效地区</label>${regionFields('a',promo?.region)}</div>${dates('a',promo)}<div class="row"><label for="aPriority" class="label req">优惠优先级</label><input class="control" id="aPriority" type="number" required min="1" value="${promo?.priority??10}" style="width:110px;min-width:110px"><span class="hint">数值越小，优先级越高</span></div><div class="row"><span class="label req">付款方案</span>${radioGroup('aPayment',['预付','分期'],promo?.paymentPlan||'预付')}</div><div class="row"><label class="label req">促销优惠</label>${radioGroup('aMethod',['随用随付','免费试用','提前支付'],promo?.method||'随用随付')}</div><div class="row"><label class="label req" id="terms" for="aDiscount">随用随付时限</label><select class="control" id="aDiscount" required style="width:180px;flex:none"></select></div>${promoFrequencyFields('a',promo)}<div class="divider"></div><div class="row"><span class="label req">适用场景</span>${usageChecks('aUsage',usage,fromTrigger)}</div><div id="retentionFields" style="display:${usage==='purchase'?'none':'block'}"><div class="section-label">挽留专属规则</div><div class="row"><label class="label req">付费订阅时长</label><input class="control" id="aPaid" type="number" min="0" value="${promo?.paid??3}" style="width:110px;min-width:110px">个月<span class="hint">达到门槛后尝试解约才可享受</span></div></div>`,`<button class="btn" data-action="${fromTrigger?'back-trigger-config':'close'}">取消</button><button class="btn primary" data-action="save-promo" data-promo="${promo?.id||''}" data-return="${fromTrigger?'trigger':'list'}">确定</button>`,true);setTerms(promo?.duration||promo?.discount)}
+function promoForm(promo,fromTrigger=false){let usage=promo?(promo.usage||'purchase'):(fromTrigger?'retention':'both'),target=fromTrigger?state.pendingRetentionSelection.product:active;drawer(promo?'编辑促销优惠':'设置促销优惠',`<div class="alert">促销标识符需与苹果后台一致。同一条促销优惠可用于正常购买和解约挽留。</div>${info(target)}${section("优惠属性")}<div class="row"><label class="label req">促销名称</label><input class="control" id="aName" value="${esc(promo?.name||'')}" placeholder="请输入优惠名称"></div><div class="row"><label class="label req">促销标识符</label><input class="control" id="aCode" value="${esc(promo?.code||'')}" placeholder="唯一促销 code" ${promo?'readonly':''}><span class="hint">${promo?'已有优惠的 code 保持不变':''}</span></div><input type="hidden" id="aProduct" value="${esc(target.name)}"><div class="row"><label class="label req">生效地区</label>${regionFields('a',promo?.region)}</div>${dates('a',promo)}<div class="row"><label for="aPriority" class="label req">优惠优先级</label><input class="control" id="aPriority" type="number" required min="1" value="${promo?.priority??10}" style="width:110px;min-width:110px"><span class="hint">数值越小，优先级越高</span></div><div class="row"><span class="label req">付款方案</span>${radioGroup('aPayment',['预付','分期'],promo?.paymentPlan||'预付')}</div><div class="row"><label class="label req">促销优惠</label>${radioGroup('aMethod',['随用随付','免费试用','提前支付'],promo?.method||'随用随付')}</div><div class="row"><label class="label req" id="terms" for="aDiscount">随用随付时限</label><select class="control" id="aDiscount" required style="width:180px;flex:none"></select></div>${promoFrequencyFields('a',promo)}<div class="divider"></div><div class="row"><span class="label req">适用场景</span>${usageChecks('aUsage',usage,fromTrigger)}</div><div id="retentionFields" style="display:${usage==='purchase'?'none':'block'}"><div class="section-label">挽留专属规则</div><div class="row"><label class="label req">付费订阅时长</label><input class="control" id="aPaid" type="number" min="0" step="1" required value="${promo?.paid??3}" style="width:110px;min-width:110px">天<span class="hint">达到门槛后尝试解约才可享受</span></div></div>`,`<button class="btn" data-action="${fromTrigger?'back-trigger-config':'close'}">取消</button><button class="btn primary" data-action="save-promo" data-promo="${promo?.id||''}" data-return="${fromTrigger?'trigger':'list'}">确定</button>`,true);setTerms(promo?.duration||promo?.discount)}
 function setTerms(value){
  const method=$('#aMethod').value,select=$('#aDiscount');
  const payAsYouGo=method==='随用随付',trial=method==='免费试用';
@@ -670,10 +878,29 @@ function setTerms(value){
  if(options.includes(value))select.value=value;
 }
 function dates(k,o){return `<div class="row"><label class="label req">优惠期限</label><div><input class="control" type="date" id="${k}Start" value="${o?.start||(o?'2026-11-01':today())}">　至　<input class="control" type="date" id="${k}End" value="${o?.end||''}"><p class="hint">结束时间不填表示永久有效</p></div></div>`}
-function googleOfferForm(){drawer('设置挽留优惠',`<div class="alert">挽留优惠面向尝试取消订阅的用户。保存后同步至 Google 后台。</div>${info(active)}${section("优惠属性")}<div class="row"><label class="label req">优惠名称</label><input class="control" id="gName" placeholder="请输入挽留优惠名称"></div><div class="row"><label class="label req">生效地区</label>${regionFields('g')}</div>${dates('g')}<div class="row"><label class="label req">促销标识符</label><input class="control" id="gCode" placeholder="请填写谷歌后台配置的标识符"></div><div class="row"><span class="label req">付款方案</span>${radioGroup('gPayment',['预付','分期'],null||'预付')}</div><div class="row"><label class="label req">优惠方式</label>${radioGroup('gMethod',['周期性付款','提前支付'],'周期性付款')}</div><div class="row"><label class="label req">优惠期数</label><input class="control" type="number" id="gPeriods" required value="3" min="2" max="12" style="width:110px;min-width:110px">期</div><div class="row"><label class="label req">优惠资格</label><select class="control" id="gEligibility"><option>尝试取消订阅的用户-默认规则</option><option disabled>尝试取消订阅的用户-自定义规则（本期不可选）</option></select></div><div class="row"><label class="label req">付费订阅时长</label><input class="control" id="gPaid" type="number" min="0" value="2" style="width:110px;min-width:110px">个月</div><div class="row"><span class="label req">优惠频次</span><label class="radio"><input type="radio" name="gFreq" value="once" checked>一次性</label><label class="radio"><input type="radio" name="gFreq" value="many">多次</label></div><div class="row" id="gCooldownRow" style="display:none"><label class="label req">优惠冷却期</label><input class="control" id="gCooldown" type="number" min="1" value="12" style="width:110px;min-width:110px">天</div>`,`<button class="btn" data-action="close">取消</button><button class="btn primary" data-action="save-google-offer">确定</button>`,true)}
-document.addEventListener('click',e=>{let b=e.target.closest('[data-page],[data-apple-tab],[data-google-tab],[data-action]');if(!b)return;if(b.dataset.page){if($('#materialName'))rememberCopy();active=null;state.page=b.dataset.page;render();window.scrollTo(0,0);return}if(b.dataset.appleTab){state.appleTab=b.dataset.appleTab;render();return}if(b.dataset.googleTab){state.googleTab=b.dataset.googleTab;render();return}let a=b.dataset.action;if(a==='history')return showRetentionHistory(b.dataset.id);if(a==='record')return openRecord(b.dataset.id);if(a==='close')closeModal();if(a==='add-language')modal('添加语言','<select class="control" id="newLanguage"><option>英语（EN）</option><option>日语（JA）</option><option>繁体中文（TW）</option></select>','<button class="btn" data-action="close">取消</button><button class="btn primary" data-language="">确定</button>');if(a==='save-material'){if(!$('#materialName').value.trim()||!$('#copyTitle').value.trim()||!$('#copyText').value.trim())return toast('请补齐物料名称和文案');rememberCopy();toast('挽留物料已保存')}if(a==='add-trigger')triggerPicker();if(a==='save-trigger-picks'){let selected=[...document.querySelectorAll('input[name="triggerPick"]:checked')].map(x=>x.value);if(!selected.length){toast('请至少选择一个商品');return}selected.forEach(id=>state.triggerProducts.push({productId:id,targetIds:[]}));closeModal();render();toast(`已添加 ${selected.length} 个可触发商品`)}if(a==='remove-trigger'){state.triggerProducts=state.triggerProducts.filter(t=>t.productId!==b.dataset.id);render();toast('已从可触发商品列表移除')}if(a==='product-detail'){let p=products.find(x=>x.id===b.dataset.id);modal('商品详情',`<p>商品名称：${p.name}</p><p>商品 ID：${p.id}</p><p>商品状态：${p.status}</p><p>订阅周期：${p.name.includes('年')?'包年':p.name.includes('季')?'包季':'包月'}</p>`)}if(a==='configure-trigger'){state.activeTriggerId=b.dataset.id;state.draft={...currentTrigger()};triggerConfigModal()}if(a==='remove-switch'){const t=currentTrigger();t.targetIds=t.targetIds.filter(id=>id!==b.dataset.id);triggerConfigModal();return}if(a==='pick-product')productPicker();if(a==='back-trigger-config'){if(state.pendingRetentionSelection)guideNoOffer();else triggerConfigModal()}if(a==='finish-trigger-config'){let t=currentTrigger();if(!t.targetIds?.length)return toast('请先添加挽留商品');if(needsOffer(t.targetIds))return applyTargets(t.targetIds);Object.assign(state.triggerProducts.find(x=>x.productId===t.productId),t);state.draft=null;closeModal();render();toast('该触发商品的挽留配置已完成')}if(a==='cancel-bind'){Object.assign(state,structuredClone(savedModes[state.appleMode]),{appleEnabled:savedEnabled});render();toast('已恢复上次提交的配置')}if(a==='save-bind'){if(!state.appleEnabled){saveBind();toast('解约挽留已关闭');return}if(!state.triggerProducts.length){toast('请添加可触发商品');return}let missing=state.appleMode==='copy'?null:state.triggerProducts.find(t=>!t.targetIds?.length||needsOffer(t.targetIds));if(missing){toast('请完成所有可触发商品的挽留商品配置');state.activeTriggerId=missing.productId;state.draft={...missing};triggerConfigModal();return}saveBind();toast('解约挽留配置已提交')}if(a==='new-promo')promoForm();if(a==='new-trigger-offer')promoForm(null,true);if(a==='batch-enable')batchEnable();if(a==='batch-trigger-offers')batchEnable(true);if(a==='edit-promo')promoForm(promos.find(x=>x.id===b.dataset.promo));if(a==='save-batch'){if(!selectedUsage('mUsage'))return toast('请至少选择一个适用场景');let picked=[...document.querySelectorAll('input[name="promoPick"]:checked')].map(x=>promos.find(p=>p.id===x.value)),usage=selectedUsage('mUsage'),paid=Number($('#mPaid').value),frequency=document.querySelector('input[name="mFreq"]:checked').value,cooldown=Number($('#mCooldown').value);if(!picked.length){toast('请选择至少一条促销优惠');return}if(usage!=='purchase'&&(!Number.isFinite(paid)||paid<0)){toast('请填写有效的付费订阅时长');return}if(frequency==='multiple'&&(!Number.isInteger(cooldown)||cooldown<1)){toast('冷却期需填写正整数（月）');return}picked.forEach(o=>Object.assign(o,{usage,paid:usage==='purchase'?null:paid,frequency,cooldown:frequency==='once'?null:cooldown}));returnFromOffer(b.dataset.return==='trigger');toast(`已更新 ${picked.length} 条促销优惠的适用场景，促销 code 保持不变`)}if(a==='save-promo'){if(!$('#aDiscount').value){$('#aDiscount').focus();return toast('请选择随用随付时限')}if(!selectedUsage('aUsage'))return toast('请至少选择一个适用场景');if(!$('#aStart').value||($('#aEnd').value&&$('#aEnd').value<$('#aStart').value))return toast('请检查促销优惠期限');let name=$('#aName').value.trim(),code=$('#aCode').value.trim(),usage=selectedUsage('aUsage'),paid=Number($('#aPaid').value),priority=Number($('#aPriority').value),frequency=document.querySelector('input[name="aFreq"]:checked').value,cooldown=Number($('#aCooldown').value),old=promos.find(x=>x.id===b.dataset.promo);if(!Number.isInteger(priority)||priority<1){toast('优惠优先级请填写正整数');$('#aPriority').focus();return}if(!name||!code||promos.some(x=>x.code===code&&x!==old)){toast('请填写优惠名称和唯一的促销 code');return}if(usage!=='purchase'&&(!Number.isFinite(paid)||paid<0)){toast('请填写有效的付费订阅时长');return}if(frequency==='multiple'&&(!Number.isInteger(cooldown)||cooldown<1)){toast('冷却期需填写正整数（月）');return}let data={name,code,start:$('#aStart').value,end:$('#aEnd').value,paymentPlan:$('#aPayment').value,method:$('#aMethod').value,productId:b.dataset.return==='trigger'?state.pendingRetentionSelection.product.id:active.id,product:$('#aProduct').value,region:$('#aRegion').value,duration:$('#aMethod').value==='随用随付'?$('#aDiscount').value:null,...($('#aMethod').value==='随用随付'?{}:{discount:$('#aDiscount').value}),usage,paid:usage==='purchase'?null:paid,frequency,cooldown:frequency==='once'?null:cooldown,priority};data.status=data.start>today()?'未开始':data.end&&data.end<today()?'已结束':'生效中';if(b.dataset.return==='trigger'&&data.status!=='生效中')return toast('请选择当前生效的优惠期限');if(old)Object.assign(old,data);else promos.push({id:'PROMO-A-'+(301+promos.length),status:'生效中',...data});returnFromOffer(b.dataset.return==='trigger');toast(old?'促销优惠已更新':'促销优惠已创建')}if(a==='new-google-offer')googleOfferForm();if(a==='save-google-offer'){if(!$('#gStart').value||!$('#gCode').value.trim()||!$('#gPeriods').checkValidity()||($('#gEnd').value&&$('#gEnd').value<$('#gStart').value))return toast('请检查优惠期限、促销标识符和优惠期数');let name=$('#gName').value.trim(),paid=Number($('#gPaid').value),freq=document.querySelector('input[name="gFreq"]:checked').value,cool=Number($('#gCooldown')?.value);if(!name||!Number.isFinite(paid)||paid<0||(freq==='many'&&(!cool||cool<1))){toast('请填写优惠名称、订阅时长和有效冷却期');return}let id='RET-G-'+(201+state.googleOffers.length);state.googleOffers.push({id,name,product:active.name,productId:active.id,code:$('#gCode').value,region:$('#gRegion').value,start:$('#gStart').value,end:$('#gEnd').value,periods:$('#gPeriods').value,paymentPlan:$('#gPayment').value,method:$('#gMethod').value,status:'已同步',paid,frequency:freq==='once'?'一次性':`多次，冷却 ${cool} 天`,eligibility:$('#gEligibility').value});closeModal();render();showOffers(active);toast(`挽留优惠 ${id} 已创建并同步 Google`)}if(a==='evaluate'){if(!$('#ruleOffer').value)return toast('暂无适用于挽留的优惠');let offer=promos.find(o=>o.id===$('#ruleOffer').value),used=$('input[name="used"]:checked').value,coolPassed=$('input[name="coolPassed"]:checked').value,normal=$('input[name="normal"]:checked').value,cheaper=$('input[name="cheaper"]:checked').value;let result=normal==='no'?'商品或促销优惠状态异常，本次不下发该优惠，继续判断下一模式。':cheaper==='no'?'优惠后的下期代扣金额未降低，建议不下发，继续判断下一模式。':used==='yes'&&offer.frequency!=='multiple'?'该优惠配置为一次性，用户已享受过，不能再次下发；仍可判断其他优惠或挽留模式。':used==='yes'&&offer.frequency==='multiple'&&coolPassed==='no'?'该优惠允许多次享受，但冷却期尚未结束，本次不下发；仍可判断其他优惠或挽留模式。':'该优惠满足演示的频次、冷却期、状态和价格条件；还需判断付费订阅时长。';$('#ruleResult').innerHTML=`<div class="alert ${result.startsWith('该优惠满足')?'success':'warning'}">${result}</div>`}});
+function googleOfferForm(){drawer('设置挽留优惠',`<div class="alert">挽留优惠面向尝试取消订阅的用户。保存后同步至 Google 后台。</div>${info(active)}${section("优惠属性")}<div class="row"><label class="label req">优惠名称</label><input class="control" id="gName" placeholder="请输入挽留优惠名称"></div><div class="row"><label class="label req">生效地区</label>${regionFields('g')}</div>${dates('g')}<div class="row"><label class="label req">促销标识符</label><input class="control" id="gCode" placeholder="请填写谷歌后台配置的标识符"></div><div class="row"><span class="label req">付款方案</span>${radioGroup('gPayment',['预付','分期'],null||'预付')}</div><div class="row"><label class="label req">优惠方式</label>${radioGroup('gMethod',['周期性付款','提前支付'],'周期性付款')}</div><div class="row"><label class="label req">优惠期数</label><input class="control" type="number" id="gPeriods" required value="3" min="2" max="12" style="width:110px;min-width:110px">期</div><div class="row"><label class="label req">优惠资格</label><select class="control" id="gEligibility"><option>尝试取消订阅的用户-默认规则</option><option disabled>尝试取消订阅的用户-自定义规则（本期不可选）</option></select></div><div class="row"><label class="label req">付费订阅时长</label><input class="control" id="gPaid" type="number" min="0" step="1" required value="2" style="width:110px;min-width:110px">天</div><div class="row"><span class="label req">优惠频次</span><label class="radio"><input type="radio" name="gFreq" value="once" checked>一次性</label><label class="radio"><input type="radio" name="gFreq" value="many">多次</label></div><div class="row" id="gCooldownRow" style="display:none"><label class="label req">优惠冷却期</label><input class="control" id="gCooldown" type="number" min="1" value="12" style="width:110px;min-width:110px">天</div>`,`<button class="btn" data-action="close">取消</button><button class="btn primary" data-action="save-google-offer">确定</button>`,true)}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-page],[data-apple-tab],[data-google-tab],[data-action]');if(!b)return;if(b.dataset.page){if($('#materialName'))rememberCopy();active=null;state.page=b.dataset.page;render();window.scrollTo(0,0);return}if(b.dataset.appleTab){state.appleTab=b.dataset.appleTab;render();return}if(b.dataset.googleTab){state.googleTab=b.dataset.googleTab;render();return}let a=b.dataset.action;if(a==='history')return showRetentionHistory(b.dataset.id);if(a==='record')return openRecord(b.dataset.id);if(a==='close')closeModal();if(a==='add-language')modal('添加语言','<select class="control" id="newLanguage"><option>英语（EN）</option><option>日语（JA）</option><option>繁体中文（TW）</option></select>','<button class="btn" data-action="close">取消</button><button class="btn primary" data-language="">确定</button>');if(a==='save-material'){if(!$('#materialName').value.trim()||!$('#copyTitle').value.trim()||!$('#copyText').value.trim())return toast('请补齐物料名称和文案');rememberCopy();toast('挽留物料已保存')}if(a==='add-trigger')return productPicker(true);if(a==='remove-trigger'){state.triggerProducts=state.triggerProducts.filter(t=>t.productId!==b.dataset.id);render();toast('已从当前模式删除')}if(a==='product-detail')return showProductDetail(findCatalogProduct(b.dataset.id));if(a==='configure-trigger'){state.activeTriggerId=b.dataset.id;state.draft={...currentTrigger()};triggerConfigModal()}if(a==='remove-switch'){const t=currentTrigger();t.targetIds=t.targetIds.filter(id=>id!==b.dataset.id);triggerConfigModal();return}if(a==='pick-product')productPicker();if(a==='back-trigger-config'){if(state.pendingRetentionSelection)guideNoOffer();else triggerConfigModal()}if(a==='finish-trigger-config'){let t=currentTrigger();if(t.targetIds?.length!==1)return toast('请配置 1 个挽留商品');if(needsOffer(t.targetIds))return applyTargets(t.targetIds);Object.assign(state.triggerProducts.find(x=>x.productId===t.productId),t);state.draft=null;closeModal();render();toast('该触发商品的挽留配置已完成')}
+if(a==='preview-mode')return modal(modeNames[state.appleMode]+' · 挽留示意图',`<div class="mode-preview"><div class="phone"><h4>确认取消订阅</h4><p>取消后，会员权益将在当前订阅周期结束时失效。</p><div class="offer-preview">${state.appleMode==='promotion'?'继续订阅，享受专属优惠':state.appleMode==='switch'?'切换订阅，节省更多':'继续享受会员权益'}</div><div class="phone-btn">保留订阅</div></div></div>`);
+if(a==='edit-bind'){
+ editingMode=true;
+ $('#toast').hidden=true;
+ return render();
+}
+if(a==='view-mode')return changeMode(b.dataset.mode);
+if(a==='clear-material'){
+ state.defaultMaterial='';
+ render();
+ return $('#defaultMaterial').focus({preventScroll:true});
+}
+if(a==='cancel-bind'){
+ resetMode(state.appleMode);
+ return toast('已恢复本模式上次提交的配置');
+}
+if(a==='save-bind')return saveBind();
+if(a==='discard-mode'){closeModal();return resetMode(b.dataset.mode)}
+if(a==='new-promo')promoForm();if(a==='new-trigger-offer')promoForm(null,true);if(a==='batch-enable')batchEnable();if(a==='batch-trigger-offers')batchEnable(true);if(a==='edit-promo')promoForm(promos.find(x=>x.id===b.dataset.promo));if(a==='save-batch'){if(!selectedUsage('mUsage'))return toast('请至少选择一个适用场景');let picked=[...document.querySelectorAll('input[name="promoPick"]:checked')].map(x=>promos.find(p=>p.id===x.value)),usage=selectedUsage('mUsage'),paid=$('#mPaid').valueAsNumber,frequency=document.querySelector('input[name="mFreq"]:checked').value,cooldown=Number($('#mCooldown').value);if(!picked.length){toast('请选择至少一条促销优惠');return}if(usage!=='purchase'&&(!Number.isInteger(paid)||paid<0)){toast('付费订阅时长需填写非负整数（天）');return}if(frequency==='multiple'&&(!Number.isInteger(cooldown)||cooldown<1)){toast('冷却期需填写正整数（天）');return}picked.forEach(o=>Object.assign(o,{usage,paid:usage==='purchase'?null:paid,frequency,cooldown:frequency==='once'?null:cooldown}));returnFromOffer(b.dataset.return==='trigger');toast(`已更新 ${picked.length} 条促销优惠的适用场景，促销 code 保持不变`)}if(a==='save-promo'){if(!$('#aDiscount').value){$('#aDiscount').focus();return toast('请选择随用随付时限')}if(!selectedUsage('aUsage'))return toast('请至少选择一个适用场景');if(!$('#aStart').value||($('#aEnd').value&&$('#aEnd').value<$('#aStart').value))return toast('请检查促销优惠期限');let name=$('#aName').value.trim(),code=$('#aCode').value.trim(),usage=selectedUsage('aUsage'),paid=$('#aPaid').valueAsNumber,priority=Number($('#aPriority').value),frequency=document.querySelector('input[name="aFreq"]:checked').value,cooldown=Number($('#aCooldown').value),old=promos.find(x=>x.id===b.dataset.promo);if(!Number.isInteger(priority)||priority<1){toast('优惠优先级请填写正整数');$('#aPriority').focus();return}if(!name||!code||promos.some(x=>x.code===code&&x!==old)){toast('请填写优惠名称和唯一的促销 code');return}if(usage!=='purchase'&&(!Number.isInteger(paid)||paid<0)){toast('付费订阅时长需填写非负整数（天）');return}if(frequency==='multiple'&&(!Number.isInteger(cooldown)||cooldown<1)){toast('冷却期需填写正整数（天）');return}let data={name,code,start:$('#aStart').value,end:$('#aEnd').value,paymentPlan:$('#aPayment').value,method:$('#aMethod').value,productId:b.dataset.return==='trigger'?state.pendingRetentionSelection.product.id:active.id,product:$('#aProduct').value,region:$('#aRegion').value,duration:$('#aMethod').value==='随用随付'?$('#aDiscount').value:null,...($('#aMethod').value==='随用随付'?{}:{discount:$('#aDiscount').value}),usage,paid:usage==='purchase'?null:paid,frequency,cooldown:frequency==='once'?null:cooldown,priority};data.status=data.start>today()?'未开始':data.end&&data.end<today()?'已结束':'生效中';if(b.dataset.return==='trigger'&&data.status!=='生效中')return toast('请选择当前生效的优惠期限');if(old)Object.assign(old,data);else promos.push({id:'PROMO-A-'+(301+promos.length),status:'生效中',...data});returnFromOffer(b.dataset.return==='trigger');toast(old?'促销优惠已更新':'促销优惠已创建')}if(a==='new-google-offer')googleOfferForm();if(a==='save-google-offer'){if(!$('#gStart').value||!$('#gCode').value.trim()||!$('#gPeriods').checkValidity()||($('#gEnd').value&&$('#gEnd').value<$('#gStart').value))return toast('请检查优惠期限、促销标识符和优惠期数');let name=$('#gName').value.trim(),paid=$('#gPaid').valueAsNumber,freq=document.querySelector('input[name="gFreq"]:checked').value,cool=Number($('#gCooldown')?.value);if(!Number.isInteger(paid)||paid<0)return toast('付费订阅时长需填写非负整数（天）');if(!name||(freq==='many'&&(!cool||cool<1))){toast('请填写优惠名称和有效冷却期');return}let id='RET-G-'+(201+state.googleOffers.length);state.googleOffers.push({id,name,product:active.name,productId:active.id,code:$('#gCode').value,region:$('#gRegion').value,start:$('#gStart').value,end:$('#gEnd').value,periods:$('#gPeriods').value,paymentPlan:$('#gPayment').value,method:$('#gMethod').value,status:'已同步',paid,frequency:freq==='once'?'一次性':`多次，冷却 ${cool} 天`,eligibility:$('#gEligibility').value});closeModal();render();showOffers(active);toast(`挽留优惠 ${id} 已创建并同步 Google`)}if(a==='evaluate'){if(!$('#ruleOffer').value)return toast('暂无适用于挽留的优惠');let offer=promos.find(o=>o.id===$('#ruleOffer').value),used=$('input[name="used"]:checked').value,coolPassed=$('input[name="coolPassed"]:checked').value,normal=$('input[name="normal"]:checked').value,cheaper=$('input[name="cheaper"]:checked').value;let result=normal==='no'?'商品或促销优惠状态异常，本次不下发该优惠，继续判断下一模式。':cheaper==='no'?'优惠后的下期代扣金额未降低，建议不下发，继续判断下一模式。':used==='yes'&&offer.frequency!=='multiple'?'该优惠配置为一次性，用户已享受过，不能再次下发；仍可判断其他优惠或挽留模式。':used==='yes'&&offer.frequency==='multiple'&&coolPassed==='no'?'该优惠允许多次享受，但冷却期尚未结束，本次不下发；仍可判断其他优惠或挽留模式。':'该优惠满足演示的频次、冷却期、状态和价格条件；还需判断付费订阅时长。';$('#ruleResult').innerHTML=`<div class="alert ${result.startsWith('该优惠满足')?'success':'warning'}">${result}</div>`}});
 
-document.addEventListener('change',e=>{if(e.target.id==='aMethod'){setTerms()}if(e.target.name==='materialType')state.materialType=e.target.value;if(e.target.name==='appleMode'){changeMode(e.target.value)}if(e.target.id==='appleEnabled'){state.appleEnabled=e.target.checked;render()}if(e.target.id==='targetMaterial')currentTrigger().material=e.target.value;if(e.target.id==='defaultMaterial')state.defaultMaterial=e.target.value;if(e.target.name==='aUsage')$('#retentionFields').style.display=['retention','both'].includes(selectedUsage(e.target.name))?'block':'none';if(e.target.name==='mUsage')$('#batchRetentionFields').style.display=['retention','both'].includes(selectedUsage(e.target.name))?'block':'none';if(e.target.name==='aFreq')$('#aCooldownRow').style.display=e.target.value==='multiple'?'flex':'none';if(e.target.name==='mFreq')$('#mCooldownRow').style.display=e.target.value==='multiple'?'flex':'none';if(e.target.name==='gFreq')$('#gCooldownRow').style.display=e.target.value==='many'?'flex':'none'});
+document.addEventListener('change',e=>{if(e.target.id==='aMethod'){setTerms()}if(e.target.name==='materialType')state.materialType=e.target.value;if(e.target.id==='appleEnabled'){modeDrafts[state.appleMode].enabled=e.target.checked;attemptedBind=false;render()}if(e.target.id==='targetMaterial')currentTrigger().material=e.target.value;if(e.target.id==='defaultMaterial'){state.defaultMaterial=e.target.value;render()}if(e.target.name==='aUsage')$('#retentionFields').style.display=['retention','both'].includes(selectedUsage(e.target.name))?'block':'none';if(e.target.name==='mUsage')$('#batchRetentionFields').style.display=['retention','both'].includes(selectedUsage(e.target.name))?'block':'none';if(e.target.name==='aFreq')$('#aCooldownRow').style.display=e.target.value==='multiple'?'flex':'none';if(e.target.name==='mFreq')$('#mCooldownRow').style.display=e.target.value==='multiple'?'flex':'none';if(e.target.name==='gFreq')$('#gCooldownRow').style.display=e.target.value==='many'?'flex':'none'});
 
 (()=>{
     const products = [
@@ -686,6 +913,7 @@ document.addEventListener('change',e=>{if(e.target.id==='aMethod'){setTerms()}if
     ];
 
     const catalog = products;
+    findCatalogProduct=id=>catalog.find(row=>row.id===id)||catalogRows.find(row=>row.id===id);
     const seed=catalog.slice();
     catalog.splice(0,catalog.length,...catalogRows.map((p,i)=>({...seed[i],...p,thirdStatus:'effective'})));
     let filters={};
@@ -978,7 +1206,7 @@ document.addEventListener('change',e=>{if(e.target.id==='aMethod'){setTerms()}if
         const updated = el('p'); updated.append(document.createTextNode('更新时间：' + row.updated + ' '), el('span', 'user updated', row.editor));
         times.append(created, updated, el('p', '', '上架时间：' + row.listed)); tr.append(times);
         const actions = el('td'); const list = el('div', 'row-actions');
-        list.append(rowButton('查看详情', () => openDialog('商品详情', ['商品 ID：' + row.id, '商品名称：' + row.name, '支付渠道：' + row.channel, '三方状态：' + (row.thirdStatus ? statusMap[row.thirdStatus][0] : '--')].map(text => el('p', '', text)).reduce((fragment, p) => { fragment.append(p); return fragment; }, document.createDocumentFragment()), '关闭', () => dialog.close())), rowButton('编辑商品', () => editProduct(row)),  rowButton('复制商品', () => { const clone = { ...row, id: String(Date.now()), name: row.name + ' - 副本', thirdId: '', created: new Date().toLocaleString('sv-SE'), updated: new Date().toLocaleString('sv-SE'), listed: '', thirdStatus: row.channel.includes('苹果') ? 'syncing' : null, snapshot: null }; products.unshift(clone); render(); say('已复制商品'); }), rowButton('一键同步', () => { if (!row.thirdStatus) return say('当前支付渠道无需同步'); row.thirdStatus = row.thirdStatus.startsWith('effective') ? 'effectiveSyncing' : 'syncing'; render(); say('同步已发起'); }));
+        list.append(rowButton('查看详情', () => showProductDetail(row)), rowButton('编辑商品', () => editProduct(row)),  rowButton('复制商品', () => { const clone = { ...row, id: String(Date.now()), name: row.name + ' - 副本', thirdId: '', created: new Date().toLocaleString('sv-SE'), updated: new Date().toLocaleString('sv-SE'), listed: '', thirdStatus: row.channel.includes('苹果') ? 'syncing' : null, snapshot: null }; products.unshift(clone); render(); say('已复制商品'); }), rowButton('一键同步', () => { if (!row.thirdStatus) return say('当前支付渠道无需同步'); row.thirdStatus = row.thirdStatus.startsWith('effective') ? 'effectiveSyncing' : 'syncing'; render(); say('同步已发起'); }));
         const moreWrap = el('div', 'more-wrap'); const more = rowButton('更多 ﹀', () => { menu.hidden = !menu.hidden; }); const menu = el('div', 'more-menu'); menu.hidden = true;
         menu.append(rowButton(row.isListed === false ? '上架商品' : '下架商品', () => { menu.hidden = true; const next = row.isListed === false; openDialog(next ? '上架商品' : '下架商品', '确定' + (next ? '上架' : '下架') + '“' + row.name + '”吗？', '确定', () => { row.isListed = next; dialog.close(); render(); say(next ? '已上架' : '已下架'); }); })); moreWrap.append(more, menu); list.append(moreWrap); actions.append(list); list.insertBefore(rowButton(googleRow(row) ? '挽留优惠' : '设置促销',()=>showOffers(row)),list.children[1]);
         tr.append(actions);
