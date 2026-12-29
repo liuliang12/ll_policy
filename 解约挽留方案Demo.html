@@ -200,6 +200,12 @@ body:has(#modal:not(:empty)){overflow:hidden}
 .offer-guide .dialog-foot{padding:18px 24px 22px;flex-wrap:wrap}
 .offer-guide .card-head button{color:#777}
 #trigger-layer + #back{z-index:24;background:rgba(0,0,0,.33)}
+#batchSettings{border:0;padding:0;margin:0;min-width:0}
+#batchSettings:disabled{opacity:.48}
+#batchSettings:disabled :is(input,label){cursor:not-allowed}
+#batchHint{margin:0 0 14px;color:#777482;font-size:13px}
+#batchHint.warning{color:#ad5800}
+#back [data-action="save-batch"]:disabled{background:#f5f5f6;border-color:#e0e0e4;color:#9999a3;cursor:not-allowed}
 .promo-all{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
 #promoAll,input[name="promoPick"]{width:15px;height:15px;margin:0;vertical-align:middle;accent-color:#7752fa;cursor:pointer}
 #bindContent .mode-note{background:#f6f4ff;color:#51446f;padding:12px 16px;line-height:1.7;border-radius:6px}
@@ -850,15 +856,23 @@ function guideNoOffer(){
  $('#back').classList.add('offer-guide');
 }
 function promoFrequencyFields(prefix,promo){return `<div class="row"><span class="label req">优惠频次</span><label class="radio"><input type="radio" name="${prefix}Freq" value="once" ${promo?.frequency!=='multiple'?'checked':''}>一次性</label><label class="radio"><input type="radio" name="${prefix}Freq" value="multiple" ${promo?.frequency==='multiple'?'checked':''}>可多次享受</label></div><div class="row" id="${prefix}CooldownRow" style="display:${promo?.frequency==='multiple'?'flex':'none'}"><label class="label req">冷却期</label><input class="control" id="${prefix}Cooldown" type="number" min="1" value="${promo?.cooldown??3}" style="width:110px;min-width:110px">天</div>`}
-function batchEnable(fromTrigger=false){let target=fromTrigger?state.pendingRetentionSelection.product:active;modal('批量设置促销优惠适用场景',`<div style="margin-bottom:16px"><span class="muted">所属商品　</span>${esc(target.name)}</div><div class="table-wrap"><table><thead><tr><th scope="col"><label class="promo-all"><input type="checkbox" id="promoAll">全选</label></th><th>促销优惠</th><th>促销 code</th><th>当前适用场景</th></tr></thead><tbody>${promos.filter(o=>o.status==='生效中'&&(!target||belongs(o,target))).map(o=>`<tr><td><input type="checkbox" name="promoPick" value="${o.id}"></td><td>${esc(o.name)}</td><td class="code">${esc(o.code)}</td><td>${usageTag(o.usage)}</td></tr>`).join('')}</tbody></table></div><div class="section-label">批量设置</div>${promoFrequencyFields('m')}<div class="row"><span class="label req">适用场景</span>${usageChecks('mUsage','both',fromTrigger)}</div><div id="batchRetentionFields"><div class="row"><label class="label req">付费订阅时长</label><input class="control" id="mPaid" type="number" min="0" step="1" required value="3" style="width:110px;min-width:110px">天</div></div>`,`<button class="btn" data-action="${fromTrigger?'back-trigger-config':'close'}">取消</button><button class="btn primary" data-action="save-batch" data-return="${fromTrigger?'trigger':'list'}">保存到原促销优惠</button>`);
- const all=$('#promoAll');
+function batchEnable(fromTrigger=false){let target=fromTrigger?state.pendingRetentionSelection.product:active;modal('批量设置促销优惠适用场景',`<div style="margin-bottom:16px"><span class="muted">所属商品　</span>${esc(target.name)}</div><div class="table-wrap"><table><thead><tr><th scope="col"><label class="promo-all"><input type="checkbox" id="promoAll">全选</label></th><th>促销优惠</th><th>促销 code</th><th>当前适用场景</th></tr></thead><tbody>${promos.filter(o=>o.status==='生效中'&&(!target||belongs(o,target))).map(o=>`<tr><td><input type="checkbox" name="promoPick" value="${o.id}"></td><td>${esc(o.name)}</td><td class="code">${esc(o.code)}</td><td>${usageTag(o.usage)}</td></tr>`).join('')}</tbody></table></div><div class="section-label">批量设置</div><div id="batchHint" role="status"></div><fieldset id="batchSettings" disabled>${promoFrequencyFields('m')}<div class="row"><span class="label req">适用场景</span>${usageChecks('mUsage','both',false)}</div><div id="batchRetentionFields"><div class="row"><label class="label req">付费订阅时长</label><input class="control" id="mPaid" type="number" min="0" step="1" required value="3" style="width:110px;min-width:110px">天</div></div></fieldset>`,`<button class="btn" data-action="${fromTrigger?'back-trigger-config':'close'}">取消</button><button class="btn primary" disabled data-action="save-batch" data-return="${fromTrigger?'trigger':'list'}">保存到原促销优惠</button>`);
+ const all=$('#promoAll'),settings=$('#batchSettings'),hint=$('#batchHint'),save=$('[data-action="save-batch"]');
  const rows=[...all.closest('table').querySelectorAll('input[name="promoPick"]:enabled')];
  function syncSelection(){
    const count=rows.filter(row=>row.checked).length;
    all.disabled=!rows.length;
    all.checked=count>0 && count===rows.length;
    all.indeterminate=count>0 && count<rows.length;
+   settings.disabled=!count;
+   const usage=selectedUsage('mUsage');
+   save.disabled=!count||!usage;
+   hint.classList.toggle('warning',!!count&&(!usage||(fromTrigger&&usage==='purchase')));
+   hint.textContent=!rows.length?'暂无生效中的促销优惠':!count?'请先勾选上方的促销优惠，再进行批量设置。':
+    !usage?'请至少选择一个适用场景。':fromTrigger&&usage==='purchase'?'仅用于正常购买的优惠不能用于解约挽留。保存后仍需配置可用于挽留的优惠。':
+    `已选 ${count} 条优惠，保存后将统一更新所选优惠的设置。`;
  }
+ settings.addEventListener('change',syncSelection);
  all.addEventListener('change',()=>{
    rows.forEach(row=>row.checked=all.checked);
    syncSelection();
